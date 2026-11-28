@@ -162,7 +162,7 @@ export function SiteHeader() {
 
         <Link to="/" aria-label={t('nav.home')} className="relative shrink-0">
           <Logo
-            className={`w-auto transition-[height] ${motion} ${compact ? 'h-5.5' : 'h-7'}`}
+            className={`h-7 w-auto origin-left transition-transform ${motion} ${compact ? 'scale-[0.786]' : 'scale-100'}`}
           />
         </Link>
 
