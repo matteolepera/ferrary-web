@@ -83,3 +83,28 @@ test('Esc chiude la ricerca e riporta le voci', async () => {
     screen.queryByRole('combobox', { name: "Cerca nell'archivio" }),
   ).not.toBeInTheDocument()
 })
+
+test('scorrendo si chiude in una pillola, e «Menu» la riapre', async () => {
+  renderRoute('/storia')
+  await mainNav()
+
+  // Oltre gli 80 px la barra si chiude: restano il logo e «Menu»
+  Object.defineProperty(window, 'scrollY', { value: 200, configurable: true })
+  fireEvent.scroll(window)
+
+  const header = within(screen.getByRole('banner'))
+  expect(
+    header.queryByRole('navigation', { name: 'Principale' }),
+  ).not.toBeInTheDocument()
+  expect(
+    header.getByRole('link', { name: 'Ferrary, torna alla home' }),
+  ).toBeInTheDocument()
+
+  fireEvent.click(header.getByRole('button', { name: 'Menu' }))
+
+  const nav = await mainNav()
+  expect(nav.getByRole('link', { name: 'Archivio' })).toBeInTheDocument()
+
+  // La pagina torna in cima per i test che seguono
+  Object.defineProperty(window, 'scrollY', { value: 0, configurable: true })
+})

@@ -1,5 +1,12 @@
 import { Search } from 'lucide-react'
-import { useCallback, useLayoutEffect, useRef, useState } from 'react'
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type FocusEvent,
+} from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, NavLink, useLocation } from 'react-router'
 import { LanguageSwitcher } from '@/components/LanguageSwitcher'
@@ -27,6 +34,8 @@ export function SiteHeader() {
   const { t, i18n } = useTranslation()
   const { pathname } = useLocation()
   const scrolled = useScrolled()
+  // Oltre gli 80 px la barra si chiude in una pillola con il logo e «Menu»
+  const collapsed = useScrolled(80)
 
   // Il riflettore: posizione e larghezza della voce attiva, misurate sulla pagina
   const list = useRef<HTMLUListElement>(null)
@@ -35,6 +44,52 @@ export function SiteHeader() {
   // La barra cambia forma: le voci, oppure il campo di ricerca
   const [searching, setSearching] = useState(false)
   const searchButton = useRef<HTMLButtonElement>(null)
+
+  // La pillola si riapre: con il mouse sopra, con la tastiera dentro, o dopo un clic su «Menu»
+  const [hovered, setHovered] = useState(false)
+  const [focused, setFocused] = useState(false)
+  const [pinned, setPinned] = useState(false)
+  const compact = collapsed && !hovered && !focused && !pinned && !searching
+
+  // Le voci entrano con una dissolvenza solo dopo la prima chiusura: al primo caricamento ci sono già
+  const [hasCollapsed, setHasCollapsed] = useState(false)
+  if (compact && !hasCollapsed) setHasCollapsed(true)
+  const reveal = hasCollapsed
+    ? 'motion-safe:animate-comparsa [animation-delay:120ms] [animation-duration:300ms] [animation-fill-mode:backwards]'
+    : ''
+
+  // Aperta con «Menu», la barra si richiude appena si riprende a scorrere
+  useEffect(() => {
+    if (!pinned) return
+
+    const close = () => setPinned(false)
+    window.addEventListener('scroll', close, { passive: true, once: true })
+
+    return () => window.removeEventListener('scroll', close)
+  }, [pinned])
+
+  /** «Menu»: apre la barra e porta il focus sulla prima voce */
+  function openMenu() {
+    setPinned(true)
+    requestAnimationFrame(() => list.current?.querySelector('a')?.focus())
+  }
+
+  /** Il focus entra nella barra: la apre solo se arriva dalla tastiera, non da un clic */
+  function handleFocus(event: FocusEvent<HTMLDivElement>) {
+    try {
+      setFocused(event.target.matches(':focus-visible'))
+    } catch {
+      // Un browser che non conosce :focus-visible: meglio aperta che irraggiungibile
+      setFocused(true)
+    }
+  }
+
+  /** Il focus esce dalla barra (non passa solo da una voce all'altra): la pillola può richiudersi */
+  function handleBlur(event: FocusEvent<HTMLDivElement>) {
+    if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+      setFocused(false)
+    }
+  }
 
   // Chiusa la ricerca, il focus torna sul pulsante "Cerca": chi usa la tastiera non si perde
   const closeSearch = useCallback(() => {
@@ -72,7 +127,8 @@ export function SiteHeader() {
     return () => {
       cancelled = true
     }
-  }, [pathname, i18n.language, searching])
+    // compact: chiusa la pillola, le voci tornano e il riflettore va rimisurato
+  }, [pathname, i18n.language, searching, compact])
 
   return (
     // Solo dal desktop: su telefono e tablet logo, ricerca e lingua stanno nel dock
@@ -81,26 +137,74 @@ export function SiteHeader() {
       <div
         aria-hidden="true"
         className={[
-          'from-notte via-notte/70 pointer-events-none absolute inset-x-0 top-0 hidden h-32 bg-linear-to-b to-transparent transition-opacity duration-300 lg:block',
+          'from-notte via-notte/70 pointer-events-none absolute inset-x-0 top-0 hidden bg-linear-to-b to-transparent transition-[opacity,height] duration-300 lg:block',
           scrolled ? 'opacity-100' : 'opacity-0',
+          // Con la pillola il velo si accorcia: copre solo quanto serve a leggerla
+          compact ? 'h-24' : 'h-32',
         ].join(' ')}
       />
 
-      {/* La barra della Y al centro, con il logo, le voci e la lingua dentro */}
-      <div className="relative mx-auto mt-6 flex h-[3.75rem] w-[50rem] items-center pr-5 pl-7 drop-shadow-[0_14px_30px_rgba(0,0,0,0.55)]">
+      {/*
+        La barra della Y al centro, con il logo, le voci e la lingua dentro.
+        Scorrendo si stringe verso il centro in una pillola: larghezza e altezza cambiano insieme,
+        e la forma della Y si ridisegna seguendole
+      */}
+      <div
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
+        onFocus={handleFocus}
+        onBlur={handleBlur}
+        className={[
+          'relative mx-auto mt-6 flex items-center drop-shadow-[0_14px_30px_rgba(0,0,0,0.55)]',
+          'transition-[width,height,padding] duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-reduce:transition-none',
+          compact
+            ? 'h-12 w-[14.75rem] pr-4 pl-5'
+            : 'h-[3.75rem] w-[50rem] pr-5 pl-7',
+        ].join(' ')}
+      >
         <YBar />
 
-        <Link to="/" aria-label={t('nav.home')} className="relative mr-6">
-          <Logo className="h-7 w-auto" />
+        <Link
+          to="/"
+          aria-label={t('nav.home')}
+          className={`relative ${compact ? 'mr-0' : 'mr-6'}`}
+        >
+          <Logo
+            className={`w-auto transition-[height] duration-300 motion-reduce:transition-none ${compact ? 'h-5.5' : 'h-7'}`}
+          />
         </Link>
 
-        {/* Dal desktop: le voci, oppure il campo di ricerca. Su mobile le voci stanno nel dock */}
-        {searching ? (
+        {compact ? (
+          // La pillola: il separatore e «Menu», che riapre la barra
+          <>
+            <span
+              aria-hidden="true"
+              className="relative mx-4 h-5 w-px -skew-x-[20deg] bg-white/12"
+            />
+            <button
+              type="button"
+              onClick={openMenu}
+              className={[
+                'relative z-10 flex h-11 items-center gap-2.5 text-[0.6875rem] font-semibold tracking-[0.18em] text-white uppercase',
+                `${yFocusMark} focus-visible:outline-none`,
+                'motion-safe:animate-comparsa [animation-duration:300ms]',
+              ].join(' ')}
+            >
+              {/* Due righe, e la seconda è il segno rosso obliquo della Y */}
+              <span aria-hidden="true" className="relative block h-2 w-4">
+                <span className="absolute top-0 left-0 h-0.5 w-4 bg-white" />
+                <span className="bg-rosso-acceso absolute bottom-0 left-0 h-0.5 w-2.5 -skew-x-[28deg]" />
+              </span>
+              {t('nav.menu')}
+            </button>
+          </>
+        ) : searching ? (
+          // Dal desktop: le voci, oppure il campo di ricerca. Su mobile le voci stanno nel dock
           <HeaderSearch onClose={closeSearch} />
         ) : (
           <nav
             aria-label={t('nav.main')}
-            className="relative flex items-center"
+            className={`relative flex items-center ${reveal}`}
           >
             <ul ref={list} className="relative flex items-center">
               {/* Il riflettore: un cono di luce dall'alto sulla voce attiva, che scivola da una voce all'altra */}
@@ -155,9 +259,9 @@ export function SiteHeader() {
           </nav>
         )}
 
-        {/* Durante la ricerca la lingua lascia tutto lo spazio al campo */}
-        {!searching && (
-          <div className="relative ml-auto">
+        {/* Durante la ricerca la lingua lascia tutto lo spazio al campo; nella pillola non c'è */}
+        {!searching && !compact && (
+          <div className={`relative ml-auto ${reveal}`}>
             <LanguageSwitcher />
           </div>
         )}
