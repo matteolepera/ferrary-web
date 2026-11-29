@@ -2,8 +2,6 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { Logo } from '@/components/Logo'
 
-const GITHUB = 'https://github.com/matteolepera'
-
 const headingClass =
   'text-[0.6875rem] font-semibold tracking-[0.22em] text-neutral-400 uppercase md:text-xs'
 const linkClass =
@@ -16,14 +14,6 @@ export function SiteFooter() {
   const { t } = useTranslation()
   const year = new Date().getFullYear()
 
-  // I link esterni si aprono in una nuova scheda: chi usa un lettore di schermo lo sente annunciare
-  const external = (href: string, label: string) => (
-    <a href={href} target="_blank" rel="noreferrer" className={linkClass}>
-      {label}
-      <span className="sr-only"> {t('footer.newTab')}</span>
-    </a>
-  )
-
   return (
     <footer className="border-linea border-t">
       {/* In fondo, su mobile e tablet, lo spazio per il dock */}
@@ -35,8 +25,8 @@ export function SiteFooter() {
           </p>
         </div>
 
-        {/* Telefono: Esplora e Cataloghi affiancati, Il progetto sotto; dal tablet tre colonne */}
-        <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-3 md:gap-x-16">
+        {/* Esplora e Cataloghi affiancati, dal telefono al desktop */}
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:gap-x-16">
           <nav aria-label={t('footer.explore')}>
             <h2 className={headingClass}>{t('footer.explore')}</h2>
             <ul className="mt-4 flex flex-col gap-2.5">
@@ -75,20 +65,6 @@ export function SiteFooter() {
                 <Link to="/piloti" className={linkClass}>
                   {t('catalogs.drivers.title')}
                 </Link>
-              </li>
-            </ul>
-          </nav>
-
-          <nav aria-label={t('footer.project')}>
-            <h2 className={headingClass}>{t('footer.project')}</h2>
-            <ul className="mt-4 flex flex-col gap-2.5">
-              <li>{external(`${GITHUB}/ferrary-web`, t('footer.webCode'))}</li>
-              <li>{external(`${GITHUB}/ferrary-api`, t('footer.apiCode'))}</li>
-              <li>
-                {external(
-                  `${import.meta.env.VITE_API_URL}/docs/api`,
-                  t('footer.apiDocs'),
-                )}
               </li>
             </ul>
           </nav>
