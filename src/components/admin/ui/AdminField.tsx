@@ -22,7 +22,7 @@ type AdminFieldProps = ComponentProps<'input'> & {
 
 /**
  * Campo dell'admin: etichetta leggibile, asterisco sugli obbligatori, unità dentro il campo.
- * Etichetta, suggerimento ed errore sono collegati al campo come nel TextField del sito.
+ * Etichetta, suggerimento ed errore sono collegati al campo: il lettore di schermo li legge insieme.
  */
 export function AdminField({
   label,
