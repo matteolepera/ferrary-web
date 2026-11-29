@@ -12,7 +12,7 @@ import {
 } from '@phosphor-icons/react'
 import type { UserRole } from '@/types/auth'
 
-export type AdminNavItem = {
+type AdminNavItem = {
   to: string
   label: string
   /** L'icona di Phosphor: sottile di solito, piena sulla voce attiva */

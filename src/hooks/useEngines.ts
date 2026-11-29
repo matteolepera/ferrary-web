@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { fetchEngine, fetchEngines } from '@/api/catalogs'
 import { isNotFound } from '@/api/errors'
 
+/** I motori montati da almeno una versione visibile, nella lingua del sito */
 export function useEngines() {
   const { i18n } = useTranslation()
 
@@ -12,6 +13,10 @@ export function useEngines() {
   })
 }
 
+/**
+ * Un motore con le versioni visibili che lo montano.
+ * Un 404 non viene ritentato: il motore non esiste o nessuna versione pubblica lo monta.
+ */
 export function useEngine(id: string) {
   const { i18n } = useTranslation()
 

@@ -1,4 +1,4 @@
-import { Search } from 'lucide-react'
+import { MagnifyingGlassIcon } from '@phosphor-icons/react'
 import { useEffect, useId, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { SearchResults } from '@/components/layout/SearchResults'
@@ -38,9 +38,10 @@ export function HeaderSearch({ onClose }: HeaderSearchProps) {
       ref={container}
       className="relative flex flex-1 items-center gap-3 pr-1"
     >
-      <Search
+      <MagnifyingGlassIcon
+        size={16}
         aria-hidden="true"
-        className="text-rosso-acceso size-4 shrink-0"
+        className="text-rosso-acceso shrink-0"
       />
 
       <input

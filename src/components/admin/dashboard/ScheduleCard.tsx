@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { AdminCard } from '@/components/admin/ui/AdminCard'
-import { Icon } from '@/components/admin/ui/Icon'
+import { CaretLeftIcon, CaretRightIcon } from '@phosphor-icons/react'
 import { addDays, isSameDay, startOfWeek } from '@/lib/calendar'
 import type { ScheduledItem } from '@/types/dashboard'
 
@@ -77,7 +77,7 @@ export function ScheduleCard({
             onClick={() => setOffset((current) => current - 1)}
             className="hover:border-rosso hover:bg-rosso flex size-9 items-center justify-center rounded-full border border-white/15 text-neutral-300 transition-colors hover:text-white"
           >
-            <Icon path="M15 6l-6 6 6 6" size={16} />
+            <CaretLeftIcon aria-hidden="true" size={16} />
           </button>
           <button
             type="button"
@@ -85,7 +85,7 @@ export function ScheduleCard({
             onClick={() => setOffset((current) => current + 1)}
             className="hover:border-rosso hover:bg-rosso flex size-9 items-center justify-center rounded-full border border-white/15 text-neutral-300 transition-colors hover:text-white"
           >
-            <Icon path="M9 6l6 6-6 6" size={16} />
+            <CaretRightIcon aria-hidden="true" size={16} />
           </button>
         </div>
       </div>

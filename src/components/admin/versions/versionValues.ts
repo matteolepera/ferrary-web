@@ -35,7 +35,7 @@ export type VersionValues = {
 }
 
 /** Tutto lo stato di una versione nel modulo: i suoi campi, la motorizzazione e la scheda tecnica */
-export type VersionDraft = {
+type VersionDraft = {
   values: VersionValues
   powertrain: PowertrainValues
   specs: SpecsValues
@@ -106,7 +106,7 @@ export function toVersionPayload({
 }
 
 /** Cambia un campo della versione, con il tipo giusto per ogni campo */
-export type VersionUpdate = <K extends keyof VersionValues>(
+type VersionUpdate = <K extends keyof VersionValues>(
   field: K,
   value: VersionValues[K],
 ) => void

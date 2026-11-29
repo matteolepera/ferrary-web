@@ -1,4 +1,4 @@
-import { Search } from 'lucide-react'
+import { MagnifyingGlassIcon } from '@phosphor-icons/react'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { yFocusMark } from '@/components/ui/yFocus'
@@ -61,9 +61,10 @@ export function ArchiveSearch({
       className={`${yFocusMark} flex h-14 items-center after:left-12 after:translate-x-0 lg:h-full ${className}`}
     >
       <span className="sr-only">{t('archive.searchLabel')}</span>
-      <Search
+      <MagnifyingGlassIcon
+        size={16}
         aria-hidden="true"
-        className="pointer-events-none absolute left-5 size-4 text-neutral-400"
+        className="pointer-events-none absolute left-5 text-neutral-400"
       />
       <input
         ref={input}

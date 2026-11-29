@@ -22,7 +22,7 @@ export type EngineValues = {
 }
 
 /** Cambia un campo del motore, con il tipo giusto per ogni campo */
-export type EngineUpdate = <K extends keyof EngineValues>(
+type EngineUpdate = <K extends keyof EngineValues>(
   field: K,
   value: EngineValues[K],
 ) => void

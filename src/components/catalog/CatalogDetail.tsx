@@ -1,6 +1,6 @@
+import { ArrowLeftIcon } from '@phosphor-icons/react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
-import { ArrowLeft } from 'lucide-react'
 import { VersionCard } from '@/components/catalog/VersionCard'
 import { Eyebrow } from '@/components/ui/Eyebrow'
 import { type Fact, FactStrip } from '@/components/ui/FactStrip'
@@ -62,9 +62,10 @@ export function CatalogDetail({
               to={back.to}
               className="group focus-visible:outline-rosso-acceso inline-flex h-9 items-center gap-2 rounded-[3px] rounded-tl-[12px] border border-white/12 bg-neutral-900/60 pr-4 pl-3 text-[0.625rem] font-semibold tracking-[0.18em] text-neutral-200 uppercase backdrop-blur-md transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 md:text-[0.6875rem]"
             >
-              <ArrowLeft
+              <ArrowLeftIcon
+                size={14}
                 aria-hidden="true"
-                className="text-rosso-acceso size-3.5 transition-transform group-hover:-translate-x-0.5"
+                className="text-rosso-acceso transition-transform group-hover:-translate-x-0.5"
               />
               {back.label}
             </Link>

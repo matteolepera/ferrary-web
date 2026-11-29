@@ -1,8 +1,8 @@
+import { ArrowLeftIcon } from '@phosphor-icons/react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import type { CarModel, Version } from '@/types/catalog'
 import { isShortStory } from '@/components/model/story'
-import { ArrowLeft } from 'lucide-react'
 
 type ModelHeroProps = {
   model: CarModel
@@ -87,9 +87,10 @@ export function ModelHero({
               to="/modelli"
               className="group focus-visible:outline-rosso-acceso flex items-center gap-2 text-neutral-200 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4"
             >
-              <ArrowLeft
+              <ArrowLeftIcon
+                size={14}
                 aria-hidden="true"
-                className="text-rosso-acceso size-3.5 transition-transform group-hover:-translate-x-0.5"
+                className="text-rosso-acceso transition-transform group-hover:-translate-x-0.5"
               />
               {t('nav.archive')}
             </Link>

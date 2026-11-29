@@ -1,4 +1,4 @@
-import { Search } from 'lucide-react'
+import { MagnifyingGlassIcon } from '@phosphor-icons/react'
 import { useId, useLayoutEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { SearchResults } from '@/components/layout/SearchResults'
@@ -34,9 +34,10 @@ export function MobileSearch({ onClose }: MobileSearchProps) {
       {/* Il campo, con la forma della Y */}
       <div className="flex items-center gap-3">
         <div className="flex h-14 flex-1 items-center gap-3 rounded-[4px] rounded-tl-[18px] bg-neutral-900 px-4 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.12)]">
-          <Search
+          <MagnifyingGlassIcon
+            size={16}
             aria-hidden="true"
-            className="text-rosso-acceso size-4 shrink-0"
+            className="text-rosso-acceso shrink-0"
           />
           <input
             ref={input}

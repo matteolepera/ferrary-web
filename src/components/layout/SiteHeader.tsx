@@ -1,4 +1,4 @@
-import { Search } from 'lucide-react'
+import { MagnifyingGlassIcon } from '@phosphor-icons/react'
 import {
   useCallback,
   useEffect,
@@ -237,7 +237,7 @@ export function SiteHeader() {
                   onClick={() => setSearching(true)}
                   className={`${itemClass(false)} flex items-center gap-2.5`}
                 >
-                  <Search aria-hidden="true" className="size-3.5" />
+                  <MagnifyingGlassIcon size={14} aria-hidden="true" />
                   {t('nav.search')}
                 </button>
               </nav>

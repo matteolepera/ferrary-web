@@ -8,7 +8,7 @@ import {
 import { AdminButton } from '@/components/admin/ui/AdminButton'
 import { AdminField } from '@/components/admin/ui/AdminField'
 import { Avatar } from '@/components/admin/ui/Avatar'
-import { Icon } from '@/components/admin/ui/Icon'
+import { PencilSimpleIcon, TrashIcon } from '@phosphor-icons/react'
 import { PasswordField } from '@/components/admin/ui/PasswordField'
 import { useStaffActions } from '@/hooks/useStaff'
 import type { User, UserRole } from '@/types/auth'
@@ -135,7 +135,7 @@ export function StaffRow({ person, me, onMessage }: StaffRowProps) {
               onClick={openEdit}
               className={iconButton}
             >
-              <Icon path="M4 20l4-1 11-11-3-3L5 16z" size={15} />
+              <PencilSimpleIcon aria-hidden="true" size={15} />
             </button>
             <button
               type="button"
@@ -146,7 +146,7 @@ export function StaffRow({ person, me, onMessage }: StaffRowProps) {
               }}
               className={`${iconButton} hover:bg-rosso`}
             >
-              <Icon path="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" size={15} />
+              <TrashIcon aria-hidden="true" size={15} />
             </button>
           </div>
         )}

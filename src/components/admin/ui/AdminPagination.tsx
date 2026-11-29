@@ -1,4 +1,4 @@
-import { Icon } from '@/components/admin/ui/Icon'
+import { CaretLeftIcon, CaretRightIcon } from '@phosphor-icons/react'
 
 type AdminPaginationProps = {
   page: number
@@ -36,7 +36,7 @@ export function AdminPagination({
         onClick={() => onChange(page - 1)}
         className={arrowClass}
       >
-        <Icon path="M15 6l-6 6 6 6" size={16} />
+        <CaretLeftIcon aria-hidden="true" size={16} />
       </button>
       <button
         type="button"
@@ -45,7 +45,7 @@ export function AdminPagination({
         onClick={() => onChange(page + 1)}
         className={arrowClass}
       >
-        <Icon path="M9 6l6 6-6 6" size={16} />
+        <CaretRightIcon aria-hidden="true" size={16} />
       </button>
     </nav>
   )

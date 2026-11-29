@@ -5,7 +5,7 @@ import {
   FilterPills,
   type FilterOption,
 } from '@/components/admin/ui/FilterPills'
-import { Icon } from '@/components/admin/ui/Icon'
+import { PencilSimpleIcon } from '@phosphor-icons/react'
 import { timeAgo } from '@/lib/timeAgo'
 import type {
   CompletionIssue,
@@ -148,7 +148,7 @@ export function ToCompleteCard({
                   aria-label={`Modifica ${item.name}`}
                   className="hover:border-rosso hover:bg-rosso flex size-9 shrink-0 items-center justify-center rounded-full border border-white/15 text-neutral-300 transition-colors hover:text-white"
                 >
-                  <Icon path="M4 20l4-1 11-11-3-3L5 16z" size={14} />
+                  <PencilSimpleIcon aria-hidden="true" size={14} />
                 </Link>
               </div>
             </li>

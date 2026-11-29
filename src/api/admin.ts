@@ -31,9 +31,11 @@ import type {
  * Le opzioni di ogni richiesta dell'area admin: l'interfaccia è solo in italiano,
  * quindi anche i messaggi del backend, come gli errori di validazione.
  */
-export const adminRequest: AxiosRequestConfig = {
+const adminRequest: AxiosRequestConfig = {
   headers: { 'Accept-Language': 'it' },
 }
+
+/* ---------- Pannello ---------- */
 
 export async function fetchDashboard(): Promise<Dashboard> {
   const response = await api.get<ApiResource<Dashboard>>(
@@ -44,14 +46,7 @@ export async function fetchDashboard(): Promise<Dashboard> {
   return response.data.data
 }
 
-export async function fetchStaff(): Promise<User[]> {
-  const response = await api.get<ApiResource<User[]>>(
-    '/admin/staff',
-    adminRequest,
-  )
-
-  return response.data.data
-}
+/* ---------- Modelli ---------- */
 
 export async function fetchAdminModels(
   filters: AdminModelFilters = {},
@@ -62,15 +57,6 @@ export async function fetchAdminModels(
   })
 
   return response.data
-}
-
-export async function fetchAdminCategories(): Promise<AdminCategory[]> {
-  const response = await api.get<ApiResource<AdminCategory[]>>(
-    '/admin/categories',
-    adminRequest,
-  )
-
-  return response.data.data
 }
 
 export async function fetchAdminModel(id: number): Promise<AdminCarModel> {
@@ -179,6 +165,31 @@ export async function updateVersion(
   return response.data.data
 }
 
+export async function publishVersion(
+  id: number,
+  publishedAt?: string,
+): Promise<AdminVersion> {
+  const response = await api.post<ApiResource<AdminVersion>>(
+    `/admin/versions/${id}/publish`,
+    publishedAt ? { published_at: publishedAt } : {},
+    adminRequest,
+  )
+
+  return response.data.data
+}
+
+export async function unpublishVersion(id: number): Promise<AdminVersion> {
+  const response = await api.post<ApiResource<AdminVersion>>(
+    `/admin/versions/${id}/unpublish`,
+    {},
+    adminRequest,
+  )
+
+  return response.data.data
+}
+
+/* ---------- Motori ---------- */
+
 export async function fetchAdminEngines(): Promise<AdminEngine[]> {
   const response = await api.get<ApiResource<AdminEngine[]>>(
     '/admin/engines',
@@ -224,29 +235,6 @@ export async function updateEngine(
 
 export async function deleteEngine(id: number): Promise<void> {
   await api.delete(`/admin/engines/${id}`, adminRequest)
-}
-
-export async function publishVersion(
-  id: number,
-  publishedAt?: string,
-): Promise<AdminVersion> {
-  const response = await api.post<ApiResource<AdminVersion>>(
-    `/admin/versions/${id}/publish`,
-    publishedAt ? { published_at: publishedAt } : {},
-    adminRequest,
-  )
-
-  return response.data.data
-}
-
-export async function unpublishVersion(id: number): Promise<AdminVersion> {
-  const response = await api.post<ApiResource<AdminVersion>>(
-    `/admin/versions/${id}/unpublish`,
-    {},
-    adminRequest,
-  )
-
-  return response.data.data
 }
 
 /* ---------- Foto ---------- */
@@ -344,6 +332,15 @@ export async function reorderImages(
 }
 
 /* ---------- Famiglie ---------- */
+
+export async function fetchAdminCategories(): Promise<AdminCategory[]> {
+  const response = await api.get<ApiResource<AdminCategory[]>>(
+    '/admin/categories',
+    adminRequest,
+  )
+
+  return response.data.data
+}
 
 export type CategoryPayload = {
   name: { it: string; en?: string }
@@ -527,6 +524,15 @@ export async function deleteRacing(id: number): Promise<void> {
 }
 
 /* ---------- Staff ---------- */
+
+export async function fetchStaff(): Promise<User[]> {
+  const response = await api.get<ApiResource<User[]>>(
+    '/admin/staff',
+    adminRequest,
+  )
+
+  return response.data.data
+}
 
 export type StaffPayload = {
   name: string

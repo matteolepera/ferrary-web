@@ -26,7 +26,7 @@ export type Category = {
   cover?: Image | null
 }
 
-export type Image = {
+type Image = {
   id: number
   url: string
   alt_text: string

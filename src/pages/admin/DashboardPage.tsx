@@ -30,7 +30,7 @@ function summary({ drafts, scheduled }: DashboardCounts) {
   return 'Tutto in ordine: nessuna bozza in attesa e nessuna pubblicazione in programma.'
 }
 
-/** I quattro numeri, nell'ordine della bozza */
+/** I quattro conteggi in testa al pannello, dal sito pubblico al cestino */
 const stats: { key: keyof DashboardCounts; label: string; note: string }[] = [
   { key: 'published', label: 'Pubblicati', note: 'Online sul sito' },
   { key: 'drafts', label: 'Bozze', note: 'Da rivedere' },

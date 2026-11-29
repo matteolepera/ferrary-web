@@ -3,7 +3,7 @@
 export type PublicationStatus = 'draft' | 'scheduled' | 'published'
 
 /** Un testo in tutte le lingue: l'italiano c'è sempre, l'inglese può mancare */
-export type Translations = {
+type Translations = {
   it: string
   en?: string
 }

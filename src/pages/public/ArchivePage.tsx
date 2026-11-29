@@ -1,4 +1,4 @@
-import { SlidersHorizontal } from 'lucide-react'
+import { SlidersHorizontalIcon } from '@phosphor-icons/react'
 import { useCallback, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLocation } from 'react-router'
@@ -96,9 +96,10 @@ export function ArchivePage() {
             onClick={() => setSheetOpen(true)}
             className={`${yFocusMark} flex shrink-0 items-center gap-2.5 px-4 text-sm text-neutral-100 transition-colors hover:text-white focus-visible:outline-none md:px-5 md:text-[0.9375rem]`}
           >
-            <SlidersHorizontal
+            <SlidersHorizontalIcon
+              size={16}
               aria-hidden="true"
-              className="size-4 text-neutral-500"
+              className="text-neutral-500"
             />
             {t('archive.filters.open')}
             {activeCount > 0 && (

@@ -1,4 +1,4 @@
-import { X } from 'lucide-react'
+import { XIcon } from '@phosphor-icons/react'
 import { useEffect, useRef, type ReactNode } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/Button'
@@ -93,7 +93,7 @@ export function FiltersSheet({
               'focus-visible:outline-rosso-acceso focus-visible:outline-2 focus-visible:outline-offset-2',
             ].join(' ')}
           >
-            <X aria-hidden="true" className="size-4" />
+            <XIcon size={16} aria-hidden="true" />
           </button>
         </div>
 

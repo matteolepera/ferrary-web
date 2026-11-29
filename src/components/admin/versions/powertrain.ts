@@ -53,8 +53,8 @@ export function powertrainValues(
   ) as PowertrainValues
 }
 
-export const hasEngine = (values: PowertrainValues) => values.engine_id !== ''
-export const hasElectric = (values: PowertrainValues) =>
+const hasEngine = (values: PowertrainValues) => values.engine_id !== ''
+const hasElectric = (values: PowertrainValues) =>
   values.electric_power_cv.trim() !== ''
 
 /** Il tipo, come lo calcolerà il database: serve a mostrarlo mentre si compila */

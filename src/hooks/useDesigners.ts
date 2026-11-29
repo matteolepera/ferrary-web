@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { fetchDesigner, fetchDesigners } from '@/api/catalogs'
 import { isNotFound } from '@/api/errors'
 
+/** I designer con almeno una versione visibile, nella lingua del sito */
 export function useDesigners() {
   const { i18n } = useTranslation()
 
@@ -12,6 +13,10 @@ export function useDesigners() {
   })
 }
 
+/**
+ * Un designer con le versioni visibili a cui ha lavorato.
+ * Un 404 non viene ritentato: il designer non esiste o non ha versioni pubbliche.
+ */
 export function useDesigner(slug: string) {
   const { i18n } = useTranslation()
 

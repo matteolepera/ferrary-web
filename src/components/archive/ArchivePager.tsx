@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight } from 'lucide-react'
+import { ArrowLeftIcon, ArrowRightIcon } from '@phosphor-icons/react'
 import { useTranslation } from 'react-i18next'
 import { YPanel, YSeparator } from '@/components/ui/YPanel'
 import { yFocusMark } from '@/components/ui/yFocus'
@@ -53,7 +53,7 @@ export function ArchivePager({ page, lastPage, onChange }: ArchivePagerProps) {
           onClick={() => onChange(page - 1)}
           className={`${yFocusMark} ${arrowClass}`}
         >
-          <ArrowLeft aria-hidden="true" className="size-4" />
+          <ArrowLeftIcon size={16} aria-hidden="true" />
         </button>
 
         <YSeparator />
@@ -106,7 +106,7 @@ export function ArchivePager({ page, lastPage, onChange }: ArchivePagerProps) {
           onClick={() => onChange(page + 1)}
           className={`${yFocusMark} ${arrowClass} pr-3 after:-ml-1.5`}
         >
-          <ArrowRight aria-hidden="true" className="size-4" />
+          <ArrowRightIcon size={16} aria-hidden="true" />
         </button>
       </YPanel>
 

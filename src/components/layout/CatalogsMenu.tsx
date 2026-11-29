@@ -1,4 +1,4 @@
-import { ChevronDown } from 'lucide-react'
+import { CaretDownIcon } from '@phosphor-icons/react'
 import { useEffect, useId, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useLocation } from 'react-router'
@@ -50,9 +50,10 @@ export function CatalogsMenu({ itemClass }: CatalogsMenuProps) {
         className={`${itemClass(isCatalogPath(pathname))} flex items-center gap-1.5`}
       >
         {t('catalogs.eyebrow')}
-        <ChevronDown
+        <CaretDownIcon
+          size={14}
           aria-hidden="true"
-          className={`size-3.5 transition-transform ${open ? 'rotate-180' : ''}`}
+          className={`transition-transform ${open ? 'rotate-180' : ''}`}
         />
       </button>
 

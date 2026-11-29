@@ -16,6 +16,20 @@ export function isUnauthenticated(error: unknown): boolean {
 }
 
 /**
+ * Vero se l'API ha risposto 403: so chi sei, ma non puoi farlo.
+ */
+export function isForbidden(error: unknown): boolean {
+  return isAxiosError(error) && error.response?.status === 403
+}
+
+/**
+ * Vero se l'API ha risposto 429: troppi tentativi in poco tempo.
+ */
+export function isTooManyRequests(error: unknown): boolean {
+  return isAxiosError(error) && error.response?.status === 429
+}
+
+/**
  * Gli errori di validazione di una risposta 422, campo per campo; null se l'errore è di altro tipo.
  */
 export function validationErrors(
@@ -26,13 +40,6 @@ export function validationErrors(
   }
 
   return null
-}
-
-/**
- * Vero se l'API ha risposto 429: troppi tentativi in poco tempo.
- */
-export function isTooManyRequests(error: unknown): boolean {
-  return isAxiosError(error) && error.response?.status === 429
 }
 
 /**
@@ -48,11 +55,4 @@ export function backendMessage(error: unknown): string | null {
   }
 
   return null
-}
-
-/**
- * Vero se l'API ha risposto 403: so chi sei, ma non puoi farlo.
- */
-export function isForbidden(error: unknown): boolean {
-  return isAxiosError(error) && error.response?.status === 403
 }
