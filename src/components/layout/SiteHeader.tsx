@@ -1,5 +1,12 @@
 import { Search } from 'lucide-react'
-import { useCallback, useLayoutEffect, useRef, useState } from 'react'
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type FocusEvent,
+} from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, NavLink, useLocation } from 'react-router'
 import { LanguageSwitcher } from '@/components/LanguageSwitcher'
@@ -27,6 +34,8 @@ export function SiteHeader() {
   const { t, i18n } = useTranslation()
   const { pathname } = useLocation()
   const scrolled = useScrolled()
+  // Oltre gli 80 px la barra si chiude in una pillola con il logo e «Menu»
+  const collapsed = useScrolled(80)
 
   // Il riflettore: posizione e larghezza della voce attiva, misurate sulla pagina
   const list = useRef<HTMLUListElement>(null)
@@ -35,6 +44,49 @@ export function SiteHeader() {
   // La barra cambia forma: le voci, oppure il campo di ricerca
   const [searching, setSearching] = useState(false)
   const searchButton = useRef<HTMLButtonElement>(null)
+
+  // La pillola si riapre: con il mouse sopra, con la tastiera dentro, o dopo un clic su «Menu»
+  const [hovered, setHovered] = useState(false)
+  const [focused, setFocused] = useState(false)
+  const [pinned, setPinned] = useState(false)
+  const compact = collapsed && !hovered && !focused && !pinned && !searching
+
+  // Il movimento della barra: la stessa curva per larghezza, altezza, logo e velo, morbida all'arrivo
+  const motion =
+    'duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none'
+
+  // Aperta con «Menu», la barra si richiude appena si riprende a scorrere
+  useEffect(() => {
+    if (!pinned) return
+
+    const close = () => setPinned(false)
+    window.addEventListener('scroll', close, { passive: true, once: true })
+
+    return () => window.removeEventListener('scroll', close)
+  }, [pinned])
+
+  /** «Menu»: apre la barra e porta il focus sulla prima voce */
+  function openMenu() {
+    setPinned(true)
+    requestAnimationFrame(() => list.current?.querySelector('a')?.focus())
+  }
+
+  /** Il focus entra nella barra: la apre solo se arriva dalla tastiera, non da un clic */
+  function handleFocus(event: FocusEvent<HTMLDivElement>) {
+    try {
+      setFocused(event.target.matches(':focus-visible'))
+    } catch {
+      // Un browser che non conosce :focus-visible: meglio aperta che irraggiungibile
+      setFocused(true)
+    }
+  }
+
+  /** Il focus esce dalla barra (non passa solo da una voce all'altra): la pillola può richiudersi */
+  function handleBlur(event: FocusEvent<HTMLDivElement>) {
+    if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+      setFocused(false)
+    }
+  }
 
   // Chiusa la ricerca, il focus torna sul pulsante "Cerca": chi usa la tastiera non si perde
   const closeSearch = useCallback(() => {
@@ -81,86 +133,157 @@ export function SiteHeader() {
       <div
         aria-hidden="true"
         className={[
-          'from-notte via-notte/70 pointer-events-none absolute inset-x-0 top-0 hidden h-32 bg-linear-to-b to-transparent transition-opacity duration-300 lg:block',
+          `from-notte via-notte/70 pointer-events-none absolute inset-x-0 top-0 hidden bg-linear-to-b to-transparent transition-[opacity,height] lg:block ${motion}`,
           scrolled ? 'opacity-100' : 'opacity-0',
+          // Con la pillola il velo si accorcia: copre solo quanto serve a leggerla
+          compact ? 'h-24' : 'h-32',
         ].join(' ')}
       />
 
-      {/* La barra della Y al centro, con il logo, le voci e la lingua dentro */}
-      <div className="relative mx-auto mt-6 flex h-[3.75rem] w-[50rem] items-center pr-5 pl-7 drop-shadow-[0_14px_30px_rgba(0,0,0,0.55)]">
+      {/*
+        La barra della Y al centro, con il logo, le voci e la lingua dentro.
+        Scorrendo si stringe verso il centro in una pillola: larghezza e altezza cambiano insieme,
+        la forma della Y si ridisegna seguendole, e i contenuti si scambiano in dissolvenza
+      */}
+      <div
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
+        onFocus={handleFocus}
+        onBlur={handleBlur}
+        className={[
+          'relative mx-auto mt-6 flex items-center drop-shadow-[0_14px_30px_rgba(0,0,0,0.55)]',
+          `transition-[width,height,padding] ${motion}`,
+          compact
+            ? 'h-12 w-[14.75rem] pr-4 pl-5'
+            : 'h-[3.75rem] w-[50rem] pr-5 pl-7',
+        ].join(' ')}
+      >
         <YBar />
 
-        <Link to="/" aria-label={t('nav.home')} className="relative mr-6">
-          <Logo className="h-7 w-auto" />
+        <Link to="/" aria-label={t('nav.home')} className="relative shrink-0">
+          <Logo
+            className={`h-7 w-auto origin-left transition-transform ${motion} ${compact ? 'scale-[0.786]' : 'scale-100'}`}
+          />
         </Link>
 
-        {/* Dal desktop: le voci, oppure il campo di ricerca. Su mobile le voci stanno nel dock */}
-        {searching ? (
-          <HeaderSearch onClose={closeSearch} />
-        ) : (
-          <nav
-            aria-label={t('nav.main')}
-            className="relative flex items-center"
-          >
-            <ul ref={list} className="relative flex items-center">
-              {/* Il riflettore: un cono di luce dall'alto sulla voce attiva, che scivola da una voce all'altra */}
-              <li
-                aria-hidden="true"
-                className="pointer-events-none absolute -top-2 h-[3.75rem] bg-[radial-gradient(ellipse_60%_75%_at_50%_0%,rgba(255,255,255,0.2),rgba(255,255,255,0.05)_55%,transparent_75%)] transition-[left,width,opacity] duration-500 ease-[cubic-bezier(0.2,0.8,0.2,1)]"
-                style={{
-                  left: spot?.left ?? 0,
-                  width: spot?.width ?? 0,
-                  opacity: spot ? 1 : 0,
-                }}
+        {/*
+          La barra intera: resta sempre al suo posto, così niente si ricostruisce.
+          Nella pillola sparisce in dissolvenza e viene tagliata dai bordi; inert la toglie a mouse e tastiera
+        */}
+        <div
+          aria-hidden={compact}
+          inert={compact}
+          className={[
+            'relative ml-6 flex h-full min-w-0 flex-1 items-center',
+            'transition-[opacity,filter] motion-reduce:transition-none',
+            compact
+              ? 'overflow-hidden opacity-0 blur-[2px] duration-150'
+              : 'blur-0 opacity-100 delay-150 duration-300',
+          ].join(' ')}
+        >
+          <div className="flex min-w-max flex-1 items-center">
+            {searching ? (
+              // Dal desktop: le voci, oppure il campo di ricerca. Su mobile le voci stanno nel dock
+              <HeaderSearch onClose={closeSearch} />
+            ) : (
+              <nav
+                aria-label={t('nav.main')}
+                className="relative flex items-center"
               >
-                {/* Il segno rosso, obliquo come la gamba della Y */}
-                <span className="bg-rosso-acceso absolute bottom-2.5 left-1/2 h-[3px] w-[18px] -translate-x-1/2 -skew-x-[28deg] shadow-[0_0_10px_rgba(255,59,48,0.8)]" />
-              </li>
-              <li>
-                <NavLink
-                  to="/modelli"
-                  className={({ isActive }) => itemClass(isActive)}
+                <ul ref={list} className="relative flex items-center">
+                  {/* Il riflettore: un cono di luce dall'alto sulla voce attiva, che scivola da una voce all'altra */}
+                  <li
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -top-2 h-[3.75rem] bg-[radial-gradient(ellipse_60%_75%_at_50%_0%,rgba(255,255,255,0.2),rgba(255,255,255,0.05)_55%,transparent_75%)] transition-[left,width,opacity] duration-500 ease-[cubic-bezier(0.2,0.8,0.2,1)]"
+                    style={{
+                      left: spot?.left ?? 0,
+                      width: spot?.width ?? 0,
+                      opacity: spot ? 1 : 0,
+                    }}
+                  >
+                    {/* Il segno rosso, obliquo come la gamba della Y */}
+                    <span className="bg-rosso-acceso absolute bottom-2.5 left-1/2 h-[3px] w-[18px] -translate-x-1/2 -skew-x-[28deg] shadow-[0_0_10px_rgba(255,59,48,0.8)]" />
+                  </li>
+                  <li>
+                    <NavLink
+                      to="/modelli"
+                      className={({ isActive }) => itemClass(isActive)}
+                    >
+                      {t('nav.archive')}
+                    </NavLink>
+                  </li>
+                  <li>
+                    <NavLink
+                      to="/storia"
+                      className={({ isActive }) => itemClass(isActive)}
+                    >
+                      {t('nav.story')}
+                    </NavLink>
+                  </li>
+                  <li>
+                    <CatalogsMenu itemClass={itemClass} />
+                  </li>
+                </ul>
+
+                {/* Il separatore, inclinato come la Y */}
+                <span
+                  aria-hidden="true"
+                  className="relative mx-2 h-6 w-px -skew-x-[20deg] bg-white/12"
+                />
+
+                <button
+                  ref={searchButton}
+                  type="button"
+                  onClick={() => setSearching(true)}
+                  className={`${itemClass(false)} flex items-center gap-2.5`}
                 >
-                  {t('nav.archive')}
-                </NavLink>
-              </li>
-              <li>
-                <NavLink
-                  to="/storia"
-                  className={({ isActive }) => itemClass(isActive)}
-                >
-                  {t('nav.story')}
-                </NavLink>
-              </li>
-              <li>
-                <CatalogsMenu itemClass={itemClass} />
-              </li>
-            </ul>
+                  <Search aria-hidden="true" className="size-3.5" />
+                  {t('nav.search')}
+                </button>
+              </nav>
+            )}
 
-            {/* Il separatore, inclinato come la Y */}
-            <span
-              aria-hidden="true"
-              className="relative mx-2 h-6 w-px -skew-x-[20deg] bg-white/12"
-            />
-
-            <button
-              ref={searchButton}
-              type="button"
-              onClick={() => setSearching(true)}
-              className={`${itemClass(false)} flex items-center gap-2.5`}
-            >
-              <Search aria-hidden="true" className="size-3.5" />
-              {t('nav.search')}
-            </button>
-          </nav>
-        )}
-
-        {/* Durante la ricerca la lingua lascia tutto lo spazio al campo */}
-        {!searching && (
-          <div className="relative ml-auto">
-            <LanguageSwitcher />
+            {/* Durante la ricerca la lingua lascia tutto lo spazio al campo */}
+            {!searching && (
+              <div className="relative ml-auto">
+                <LanguageSwitcher />
+              </div>
+            )}
           </div>
-        )}
+        </div>
+
+        {/* La pillola: il separatore e «Menu», che riapre la barra. Arriva quando la barra si è quasi stretta */}
+        <div
+          aria-hidden={!compact}
+          inert={!compact}
+          className={[
+            'absolute inset-y-0 right-4 flex items-center',
+            'transition-opacity motion-reduce:transition-none',
+            compact
+              ? 'opacity-100 delay-200 duration-300'
+              : 'pointer-events-none opacity-0 duration-100',
+          ].join(' ')}
+        >
+          <span
+            aria-hidden="true"
+            className="relative mr-4 h-5 w-px -skew-x-[20deg] bg-white/12"
+          />
+          <button
+            type="button"
+            onClick={openMenu}
+            className={[
+              'relative z-10 flex h-11 items-center gap-2.5 text-[0.6875rem] font-semibold tracking-[0.18em] text-white uppercase',
+              `${yFocusMark} focus-visible:outline-none`,
+            ].join(' ')}
+          >
+            {/* Due righe, e la seconda è il segno rosso obliquo della Y */}
+            <span aria-hidden="true" className="relative block h-2 w-4">
+              <span className="absolute top-0 left-0 h-0.5 w-4 bg-white" />
+              <span className="bg-rosso-acceso absolute bottom-0 left-0 h-0.5 w-2.5 -skew-x-[28deg]" />
+            </span>
+            {t('nav.menu')}
+          </button>
+        </div>
       </div>
     </header>
   )
