@@ -2,15 +2,15 @@ import type { TFunction } from 'i18next'
 import type { ModelFilters } from '@/api/models'
 
 // Dagli anni '40 al decennio in corso
-export const FIRST_DECADE = 1940
-export const LAST_DECADE = Math.floor(new Date().getFullYear() / 10) * 10
+const FIRST_DECADE = 1940
+const LAST_DECADE = Math.floor(new Date().getFullYear() / 10) * 10
 export const DECADES = Array.from(
   { length: (LAST_DECADE - FIRST_DECADE) / 10 + 1 },
   (_, i) => FIRST_DECADE + i * 10,
 )
 
 /** L'anno del decennio: 1987 diventa 1980 */
-export const decadeOf = (year: number) => Math.floor(year / 10) * 10
+const decadeOf = (year: number) => Math.floor(year / 10) * 10
 
 /** "'60" per il Novecento, "2010" per il Duemila: la forma breve, per la linea del tempo */
 export const shortDecade = (decade: number) =>

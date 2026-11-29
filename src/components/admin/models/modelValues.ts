@@ -12,7 +12,7 @@ export type ModelValues = {
 }
 
 /** Cambia un campo del modello, con il tipo giusto per ogni campo */
-export type ModelUpdate = <K extends keyof ModelValues>(
+type ModelUpdate = <K extends keyof ModelValues>(
   field: K,
   value: ModelValues[K],
 ) => void

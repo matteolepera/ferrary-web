@@ -1,5 +1,5 @@
 /** Quante righe per pagina negli elenchi che si sfogliano nel browser */
-export const PAGE_SIZE = 20
+const PAGE_SIZE = 20
 
 /**
  * Una pagina di un elenco già scaricato: le sue righe, e la pagina giusta.

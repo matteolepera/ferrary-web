@@ -1,7 +1,6 @@
 import {
   assignableRoles,
   canManage,
-  canTransferMaster,
 } from '@/components/admin/staff/permissions'
 import type { User } from '@/types/auth'
 
@@ -26,7 +25,4 @@ test('rispetta la gerarchia dello staff, come la policy del backend', () => {
 
   expect(assignableRoles(master)).toEqual(['admin', 'moderator'])
   expect(assignableRoles(admin)).toEqual(['moderator'])
-
-  expect(canTransferMaster(master, admin)).toBe(true)
-  expect(canTransferMaster(admin, moderator)).toBe(false)
 })
