@@ -8,7 +8,7 @@ import {
 import { validationErrors } from '@/api/errors'
 import { AdminField } from '@/components/admin/ui/AdminField'
 import { AdminModal } from '@/components/admin/ui/AdminModal'
-import { Icon } from '@/components/admin/ui/Icon'
+import { UploadSimpleIcon, XIcon } from '@phosphor-icons/react'
 import { useImageActions } from '@/hooks/useVersionImages'
 import { checkImage } from '@/lib/checkImage'
 
@@ -194,10 +194,7 @@ export function PhotoUploadModal({
           aria-hidden="true"
           className="flex size-11 items-center justify-center rounded-full bg-white/5 text-neutral-300"
         >
-          <Icon
-            path="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"
-            size={18}
-          />
+          <UploadSimpleIcon aria-hidden="true" size={18} />
         </span>
         <span className="text-sm font-semibold text-neutral-100">
           Trascina qui le foto, o clicca per sceglierle
@@ -244,7 +241,7 @@ export function PhotoUploadModal({
                       onClick={() => discard(item.key)}
                       className="flex size-7 shrink-0 items-center justify-center rounded-full text-neutral-400 transition-colors hover:bg-white/10 hover:text-white"
                     >
-                      <Icon path="M6 6l12 12M18 6L6 18" size={14} />
+                      <XIcon aria-hidden="true" size={14} />
                     </button>
                   )}
                 </div>

@@ -1,10 +1,9 @@
 import { useState } from 'react'
-import { PlusIcon } from '@phosphor-icons/react'
+import { PencilSimpleIcon, PlusIcon, TrashIcon } from '@phosphor-icons/react'
 import { RacingModal } from '@/components/admin/racing/RacingModal'
 import { AdminButton } from '@/components/admin/ui/AdminButton'
 import { AdminCard } from '@/components/admin/ui/AdminCard'
 import { sectionButtonClass } from '@/components/admin/ui/adminButtonClass'
-import { Icon } from '@/components/admin/ui/Icon'
 import { useRacingActions, useVersionRacing } from '@/hooks/useVersionRacing'
 import type { AdminRacingRecord } from '@/types/admin'
 
@@ -196,7 +195,7 @@ export function RacingCard({
                           onClick={() => setEditing(record.id)}
                           className={iconButton}
                         >
-                          <Icon path="M4 20l4-1 11-11-3-3L5 16z" size={15} />
+                          <PencilSimpleIcon aria-hidden="true" size={15} />
                         </button>
                         <button
                           type="button"
@@ -204,10 +203,7 @@ export function RacingCard({
                           onClick={() => setConfirming(record.id)}
                           className={`${iconButton} hover:bg-rosso`}
                         >
-                          <Icon
-                            path="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"
-                            size={15}
-                          />
+                          <TrashIcon aria-hidden="true" size={15} />
                         </button>
                       </div>
                     )}

@@ -1,4 +1,4 @@
-import { ChevronLeft, ChevronRight, X } from 'lucide-react'
+import { CaretLeftIcon, CaretRightIcon, XIcon } from '@phosphor-icons/react'
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { Version } from '@/types/catalog'
@@ -120,7 +120,7 @@ export function VersionGallery({ version }: VersionGalleryProps) {
                 onClick={() => setOpenIndex(null)}
                 className={iconButtonClass}
               >
-                <X aria-hidden="true" className="size-5" />
+                <XIcon size={20} aria-hidden="true" />
               </button>
             </div>
 
@@ -144,7 +144,7 @@ export function VersionGallery({ version }: VersionGalleryProps) {
                   onClick={() => show((openIndex ?? 0) - 1)}
                   className={iconButtonClass}
                 >
-                  <ChevronLeft aria-hidden="true" className="size-5" />
+                  <CaretLeftIcon size={20} aria-hidden="true" />
                 </button>
                 <button
                   type="button"
@@ -152,7 +152,7 @@ export function VersionGallery({ version }: VersionGalleryProps) {
                   onClick={() => show((openIndex ?? 0) + 1)}
                   className={iconButtonClass}
                 >
-                  <ChevronRight aria-hidden="true" className="size-5" />
+                  <CaretRightIcon size={20} aria-hidden="true" />
                 </button>
               </div>
             )}

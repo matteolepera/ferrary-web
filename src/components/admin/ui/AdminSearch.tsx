@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import { Icon } from '@/components/admin/ui/Icon'
+import { MagnifyingGlassIcon } from '@phosphor-icons/react'
 
 type AdminSearchProps = {
   label: string
@@ -49,10 +49,7 @@ export function AdminSearch({
         {label}
       </label>
       <span aria-hidden="true" className="flex text-neutral-500">
-        <Icon
-          path="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-3.5-3.5"
-          size={16}
-        />
+        <MagnifyingGlassIcon aria-hidden="true" size={16} />
       </span>
       <input
         id={id}

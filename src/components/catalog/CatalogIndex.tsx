@@ -1,4 +1,4 @@
-import { Search } from 'lucide-react'
+import { MagnifyingGlassIcon } from '@phosphor-icons/react'
 import type { ReactNode } from 'react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -10,7 +10,7 @@ import { StatePanel } from '@/components/ui/StatePanel'
 import { yFocusMark } from '@/components/ui/yFocus'
 import { YPanel, YSeparator } from '@/components/ui/YPanel'
 
-export type CatalogItem = {
+type CatalogItem = {
   id: number
   to: string
   name: string
@@ -162,9 +162,10 @@ export function CatalogIndex({
           className={`${yFocusMark} flex h-14 flex-1 basis-full items-center after:left-12 after:translate-x-0 lg:h-full lg:basis-auto`}
         >
           <span className="sr-only">{t('catalogs.searchLabel')}</span>
-          <Search
+          <MagnifyingGlassIcon
+            size={16}
             aria-hidden="true"
-            className="pointer-events-none absolute left-5 size-4 text-neutral-400"
+            className="pointer-events-none absolute left-5 text-neutral-400"
           />
           <input
             type="search"

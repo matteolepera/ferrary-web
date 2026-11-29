@@ -2,7 +2,7 @@ import { useId, useState, type KeyboardEvent } from 'react'
 import { FieldLabel } from '@/components/admin/ui/FieldLabel'
 import { FieldMessages } from '@/components/admin/ui/FieldMessages'
 import { fieldBox } from '@/components/admin/ui/fieldBox'
-import { Icon } from '@/components/admin/ui/Icon'
+import { MagnifyingGlassIcon, XIcon } from '@phosphor-icons/react'
 import { useFieldA11y } from '@/components/admin/ui/useFieldA11y'
 import { useAdminModels } from '@/hooks/useAdminModels'
 import { useDebounced } from '@/hooks/useDebounced'
@@ -103,7 +103,7 @@ export function PredecessorPicker({
             }}
             className="flex size-8 shrink-0 items-center justify-center rounded-full text-neutral-400 transition-colors hover:bg-white/10 hover:text-white"
           >
-            <Icon path="M6 6l12 12M18 6L6 18" size={16} />
+            <XIcon aria-hidden="true" size={16} />
           </button>
         </div>
       ) : (
@@ -112,10 +112,7 @@ export function PredecessorPicker({
             className={`flex h-12 items-center gap-2.5 px-3.5 ${fieldBox(error)}`}
           >
             <span aria-hidden="true" className="flex text-neutral-500">
-              <Icon
-                path="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-3.5-3.5"
-                size={16}
-              />
+              <MagnifyingGlassIcon aria-hidden="true" size={16} />
             </span>
             <input
               id={fieldId}

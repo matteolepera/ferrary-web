@@ -1,4 +1,4 @@
-import { X } from 'lucide-react'
+import { XIcon } from '@phosphor-icons/react'
 import { useTranslation } from 'react-i18next'
 import type { ModelFilters } from '@/api/models'
 import { periodLabel, periodOf } from '@/components/archive/decades'
@@ -55,7 +55,7 @@ export function ActiveFilters({ filters, onChange }: ActiveFiltersProps) {
             ].join(' ')}
           >
             {chip.label}
-            <X aria-hidden="true" className="size-3.5 text-neutral-400" />
+            <XIcon size={14} aria-hidden="true" className="text-neutral-400" />
           </button>
         </li>
       ))}

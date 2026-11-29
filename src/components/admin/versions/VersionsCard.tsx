@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router'
 import { AdminCard } from '@/components/admin/ui/AdminCard'
 import { adminButtonClass } from '@/components/admin/ui/adminButtonClass'
-import { Icon } from '@/components/admin/ui/Icon'
+import { PlusIcon } from '@phosphor-icons/react'
 import { StatusBadge } from '@/components/admin/ui/StatusBadge'
 import { NewVersionModal } from '@/components/admin/versions/NewVersionModal'
 import {
@@ -59,7 +59,7 @@ export function VersionsCard({
           onClick={() => setCreating(true)}
           className={adminButtonClass('outline')}
         >
-          <Icon path="M12 5v14M5 12h14" size={16} />
+          <PlusIcon aria-hidden="true" size={16} />
           Nuova versione
         </button>
       </div>

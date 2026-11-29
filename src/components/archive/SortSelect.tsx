@@ -1,7 +1,7 @@
+import { ArrowsDownUpIcon } from '@phosphor-icons/react'
 import { useTranslation } from 'react-i18next'
 import type { ModelFilters } from '@/api/models'
 import { ArchiveSelect } from '@/components/archive/ArchiveSelect'
-import { ArrowUpDown } from 'lucide-react'
 
 type SortSelectProps = {
   value: ModelFilters['sort']
@@ -24,7 +24,7 @@ export function SortSelect({ value, onChange, className }: SortSelectProps) {
         onChange(sort === '' ? undefined : (sort as ModelFilters['sort']))
       }
       className={className}
-      icon={<ArrowUpDown className="size-4" />}
+      icon={<ArrowsDownUpIcon aria-hidden="true" size={16} />}
     >
       {/* Il valore vuoto è il predefinito dell'API: nome dalla A alla Z */}
       <option value="">{t('archive.filters.sorts.nameAsc')}</option>

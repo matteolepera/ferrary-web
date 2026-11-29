@@ -1,4 +1,4 @@
-import { ChevronDown } from 'lucide-react'
+import { CaretDownIcon } from '@phosphor-icons/react'
 import type { ReactNode } from 'react'
 import { yFocusMark } from '@/components/ui/yFocus'
 
@@ -64,9 +64,10 @@ export function ArchiveSelect({
         >
           {children}
         </select>
-        <ChevronDown
+        <CaretDownIcon
+          size={16}
           aria-hidden="true"
-          className={`pointer-events-none absolute right-0 size-4 text-neutral-500 ${icon ? 'hidden md:block' : ''}`}
+          className={`pointer-events-none absolute right-0 text-neutral-500 ${icon ? 'hidden md:block' : ''}`}
         />
       </span>
     </label>
