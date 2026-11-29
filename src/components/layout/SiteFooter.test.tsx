@@ -17,19 +17,6 @@ test('firma il footer con il logo e il copyright, senza le famiglie', async () =
   ).not.toBeInTheDocument()
 })
 
-test('apre i link del progetto in una nuova scheda, in modo sicuro', async () => {
-  renderRoute('/modelli')
-
-  const code = (await footer()).getByRole('link', { name: /Codice del sito/ })
-
-  expect(code).toHaveAttribute(
-    'href',
-    'https://github.com/matteolepera/ferrary-web',
-  )
-  expect(code).toHaveAttribute('target', '_blank')
-  expect(code).toHaveAttribute('rel', 'noreferrer')
-})
-
 test('collega i cataloghi', async () => {
   renderRoute('/modelli')
 

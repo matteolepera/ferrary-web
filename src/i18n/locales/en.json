@@ -27,11 +27,6 @@
   },
   "footer": {
     "explore": "Explore",
-    "project": "The project",
-    "webCode": "Website code",
-    "apiCode": "API code",
-    "apiDocs": "API documentation",
-    "newTab": "(opens in a new tab)",
     "rights": "© {{year}} Ferrary. Independent archive, not affiliated with Ferrari"
   },
   "home": {
