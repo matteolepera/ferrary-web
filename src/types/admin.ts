@@ -1,5 +1,7 @@
 /** I tipi dell'area admin: i dati arrivano con tutte le lingue, perché i form le modificano entrambe */
 
+import type { ImageFocus } from '@/types/catalog'
+
 export type PublicationStatus = 'draft' | 'scheduled' | 'published'
 
 /** Un testo in tutte le lingue: l'italiano c'è sempre, l'inglese può mancare */
@@ -203,6 +205,8 @@ export type AdminImage = {
   /** Il testo alternativo in tutte le lingue: l'italiano c'è sempre */
   alt_text: Partial<Translations>
   is_cover: boolean
+  /** Null se non è stato scelto: la foto si ritaglia dal centro */
+  focus: ImageFocus | null
   sort_order: number
 }
 

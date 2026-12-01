@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import type { CarModel } from '@/types/catalog'
+import { focusStyle } from '@/lib/imageFocus'
 
 type SearchResultsProps = {
   listId: string
@@ -49,6 +50,7 @@ export function SearchResults({
               {model.cover && (
                 <img
                   src={model.cover.url}
+                  style={focusStyle(model.cover.focus)}
                   alt=""
                   className="absolute inset-0 size-full object-cover"
                 />

@@ -10,6 +10,7 @@ import { Eyebrow } from '@/components/ui/Eyebrow'
 import { YPanel } from '@/components/ui/YPanel'
 import { YSegments } from '@/components/ui/YSegments'
 import { useCategories } from '@/hooks/useCategories'
+import { focusStyle } from '@/lib/imageFocus'
 
 /** La forma della Y per le carte, come nell'archivio */
 const cardShape =
@@ -249,6 +250,7 @@ export function HomeFamilies() {
                           // Decorativa: il nome della famiglia è già nel testo del link
                           <img
                             src={family.cover.url}
+                            style={focusStyle(family.cover.focus)}
                             alt=""
                             loading="lazy"
                             className="absolute inset-0 size-full object-cover object-[50%_55%] brightness-[.85] saturate-[.92] transition-transform duration-[900ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] group-hover:scale-105"

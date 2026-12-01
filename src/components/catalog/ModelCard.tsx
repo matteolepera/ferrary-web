@@ -1,6 +1,7 @@
 import { Link } from 'react-router'
 import { useHighlights } from '@/hooks/useHighlights'
 import type { CarModel } from '@/types/catalog'
+import { focusStyle } from '@/lib/imageFocus'
 
 type ModelCardProps = {
   model: CarModel
@@ -32,6 +33,7 @@ export function ModelCard({ model }: ModelCardProps) {
         // Decorativa: il nome del modello è già nel testo del link
         <img
           src={model.cover.url}
+          style={focusStyle(model.cover.focus)}
           alt=""
           loading="lazy"
           className="absolute inset-0 size-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] group-hover:scale-105"

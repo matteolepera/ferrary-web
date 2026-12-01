@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { Version } from '@/types/catalog'
 import { Eyebrow } from '@/components/ui/Eyebrow'
+import { focusStyle } from '@/lib/imageFocus'
 
 type VersionGalleryProps = {
   version: Version | undefined
@@ -84,6 +85,7 @@ export function VersionGallery({ version }: VersionGalleryProps) {
             >
               <img
                 src={image.url}
+                style={focusStyle(image.focus)}
                 alt=""
                 loading="lazy"
                 className={`w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] ${

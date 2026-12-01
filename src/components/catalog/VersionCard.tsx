@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import type { Version } from '@/types/catalog'
+import { focusStyle } from '@/lib/imageFocus'
 
 type VersionCardProps = {
   version: Version
@@ -32,6 +33,7 @@ export function VersionCard({ version, meta }: VersionCardProps) {
         // Decorativa: il nome della versione è già nel testo della carta
         <img
           src={version.cover.url}
+          style={focusStyle(version.cover.focus)}
           alt=""
           loading="lazy"
           className="absolute inset-0 size-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] group-hover:scale-105"

@@ -2,17 +2,20 @@ import { useEffect, useRef, useState } from 'react'
 import {
   ArrowLeftIcon,
   ArrowRightIcon,
+  CrosshairSimpleIcon,
   PencilSimpleIcon,
   PlusIcon,
   StarIcon,
   TrashIcon,
 } from '@phosphor-icons/react'
+import { PhotoFocusModal } from '@/components/admin/images/PhotoFocusModal'
 import { PhotoUploadModal } from '@/components/admin/images/PhotoUploadModal'
 import { PhotoTextModal } from '@/components/admin/images/PhotoTextModal'
 import { AdminButton } from '@/components/admin/ui/AdminButton'
 import { AdminCard } from '@/components/admin/ui/AdminCard'
 import { sectionButtonClass } from '@/components/admin/ui/adminButtonClass'
 import { useImageActions, useVersionImages } from '@/hooks/useVersionImages'
+import { focusStyle } from '@/lib/imageFocus'
 
 type GalleryCardProps = {
   versionId: number
@@ -21,15 +24,19 @@ type GalleryCardProps = {
   className?: string
 }
 
-/** Cosa è aperto: la finestra del testo, o la conferma dell'eliminazione su una miniatura */
-type Panel = { id: number; kind: 'edit' } | { id: number; kind: 'delete' }
+/**
+ * Cosa è aperto: la finestra del testo o quella dell'inquadratura,
+ * o la conferma dell'eliminazione su una miniatura
+ */
+type Panel = { id: number; kind: 'edit' | 'focus' | 'delete' }
 
 const iconButton =
   'flex size-8 shrink-0 items-center justify-center rounded-full bg-black/45 text-white backdrop-blur-sm transition-colors hover:bg-white/25 focus-visible:outline-2 focus-visible:outline-white disabled:pointer-events-none disabled:opacity-30'
 
 /**
  * Le foto della versione, in miniature compatte. Passando su una miniatura (o arrivandoci
- * con la tastiera) compaiono le sue azioni: spostarla, farla copertina, descriverla, eliminarla.
+ * con la tastiera) compaiono le sue azioni: spostarla, farla copertina, sceglierne l'inquadratura,
+ * descriverla, eliminarla. Le miniature sono già ritagliate attorno al punto focale.
  * Tutto si salva subito.
  */
 export function GalleryCard({
@@ -57,10 +64,9 @@ export function GalleryCard({
   }, [images])
 
   const busy = update.isPending || remove.isPending
-  const editing =
-    panel?.kind === 'edit'
-      ? images?.find((image) => image.id === panel.id)
-      : undefined
+  const opened = images?.find((image) => image.id === panel?.id)
+  const editing = panel?.kind === 'edit' ? opened : undefined
+  const framing = panel?.kind === 'focus' ? opened : undefined
 
   function move(index: number, step: -1 | 1) {
     if (!images) return
@@ -149,6 +155,7 @@ export function GalleryCard({
               >
                 <img
                   src={image.url}
+                  style={focusStyle(image.focus)}
                   alt={alt}
                   loading="lazy"
                   className="size-full object-cover"
@@ -239,6 +246,17 @@ export function GalleryCard({
                       )}
                       <button
                         type="button"
+                        aria-label={`Inquadratura: ${alt}`}
+                        title="Inquadratura: la parte da tenere visibile nei ritagli"
+                        onClick={() =>
+                          setPanel({ id: image.id, kind: 'focus' })
+                        }
+                        className={iconButton}
+                      >
+                        <CrosshairSimpleIcon aria-hidden="true" size={14} />
+                      </button>
+                      <button
+                        type="button"
                         aria-label={`Modifica il testo: ${alt}`}
                         onClick={() => setPanel({ id: image.id, kind: 'edit' })}
                         className={iconButton}
@@ -293,6 +311,15 @@ export function GalleryCard({
           key={editing.id}
           versionId={versionId}
           image={editing}
+          onClose={() => setPanel(null)}
+        />
+      )}
+
+      {framing && (
+        <PhotoFocusModal
+          key={framing.id}
+          versionId={versionId}
+          image={framing}
           onClose={() => setPanel(null)}
         />
       )}

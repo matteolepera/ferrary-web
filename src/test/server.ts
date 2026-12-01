@@ -338,6 +338,7 @@ export const server = setupServer(
           url: 'http://localhost:8000/storage/versions/nuova/foto.jpg',
           alt_text: { it: 'Foto caricata' },
           is_cover: false,
+          focus: null,
           sort_order: 3,
         },
       },

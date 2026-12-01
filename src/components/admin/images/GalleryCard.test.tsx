@@ -181,3 +181,85 @@ test('aprire la modifica chiude la conferma dell’eliminazione', async () => {
     ).getByLabelText('Testo alternativo'),
   ).toHaveValue('SF90 Stradale, vista posteriore')
 })
+
+test('sceglie l’inquadratura di una foto', async () => {
+  let sent: unknown = null
+  server.use(
+    http.patch(
+      'http://localhost:8000/api/admin/images/:id',
+      async ({ request }) => {
+        sent = await request.json()
+        return HttpResponse.json({ data: {} })
+      },
+    ),
+  )
+  signIn()
+  renderRoute('/admin/modelli/2/versioni/21')
+
+  fireEvent.click(
+    await (
+      await gallery()
+    ).findByRole('button', {
+      name: 'Inquadratura: SF90 Stradale, vista posteriore',
+    }),
+  )
+  const dialog = within(
+    screen.getByRole('dialog', { name: 'Inquadratura della foto' }),
+  )
+  // Senza punto scelto si parte dal centro
+  expect(dialog.getByLabelText(/Orizzontale/)).toHaveValue('50')
+  fireEvent.change(dialog.getByLabelText(/Orizzontale/), {
+    target: { value: '30' },
+  })
+  fireEvent.click(dialog.getByRole('button', { name: 'Salva l’inquadratura' }))
+
+  await waitFor(() => expect(sent).toEqual({ focus: { x: 30, y: 50 } }))
+})
+
+test('riporta una foto al ritaglio dal centro', async () => {
+  let sent: unknown = null
+  server.use(
+    http.get('http://localhost:8000/api/admin/versions/:id/images', () =>
+      HttpResponse.json({
+        data: [
+          {
+            id: 31,
+            url: 'http://localhost:8000/storage/versions/21/frontale.jpg',
+            alt_text: { it: 'SF90 Stradale, vista frontale' },
+            is_cover: true,
+            focus: { x: 20, y: 70 },
+            sort_order: 1,
+          },
+        ],
+      }),
+    ),
+    http.patch(
+      'http://localhost:8000/api/admin/images/:id',
+      async ({ request }) => {
+        sent = await request.json()
+        return HttpResponse.json({ data: {} })
+      },
+    ),
+  )
+  signIn()
+  renderRoute('/admin/modelli/2/versioni/21')
+
+  const photos = await gallery()
+  // La miniatura è già ritagliata attorno al punto focale
+  expect(
+    await photos.findByRole('img', { name: 'SF90 Stradale, vista frontale' }),
+  ).toHaveStyle({ objectPosition: '20% 70%' })
+
+  fireEvent.click(
+    photos.getByRole('button', {
+      name: 'Inquadratura: SF90 Stradale, vista frontale',
+    }),
+  )
+  const dialog = within(
+    screen.getByRole('dialog', { name: 'Inquadratura della foto' }),
+  )
+  fireEvent.click(dialog.getByRole('button', { name: 'Torna al centro' }))
+  fireEvent.click(dialog.getByRole('button', { name: 'Salva l’inquadratura' }))
+
+  await waitFor(() => expect(sent).toEqual({ focus: null }))
+})
