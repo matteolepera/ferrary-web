@@ -32,6 +32,7 @@ export const families: Category[] = [
       url: 'http://localhost:8000/storage/versions/1/stradali.jpg',
       alt_text: 'Una stradale, vista frontale',
       is_cover: true,
+      focus: null,
       sort_order: 1,
     },
   },
@@ -45,6 +46,7 @@ export const families: Category[] = [
       url: 'http://localhost:8000/storage/versions/2/hypercar.jpg',
       alt_text: 'Una hypercar, vista laterale',
       is_cover: true,
+      focus: null,
       sort_order: 1,
     },
   },
@@ -93,6 +95,7 @@ export const sf90Stradale: Version = {
       url: '/foto/sf90-tre-quarti.webp',
       alt_text: 'SF90 Stradale di tre quarti',
       is_cover: true,
+      focus: null,
       sort_order: 1,
     },
     {
@@ -100,6 +103,7 @@ export const sf90Stradale: Version = {
       url: '/foto/sf90-posteriore.webp',
       alt_text: 'SF90 Stradale vista da dietro',
       is_cover: false,
+      focus: null,
       sort_order: 2,
     },
   ],
@@ -527,6 +531,7 @@ export const adminImages: AdminImage[] = [
       en: 'SF90 Stradale, front view',
     },
     is_cover: true,
+    focus: null,
     sort_order: 1,
   },
   {
@@ -534,6 +539,7 @@ export const adminImages: AdminImage[] = [
     url: 'http://localhost:8000/storage/versions/21/posteriore.jpg',
     alt_text: { it: 'SF90 Stradale, vista posteriore' },
     is_cover: false,
+    focus: null,
     sort_order: 2,
   },
 ]

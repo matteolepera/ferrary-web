@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { useModels } from '@/hooks/useModels'
 import { Eyebrow } from '@/components/ui/Eyebrow'
+import { focusStyle } from '@/lib/imageFocus'
 
 /** Quanti modelli mostra la sezione: i più recenti dell'archivio */
 const FEATURED_COUNT = 3
@@ -128,6 +129,7 @@ export function FeaturedPanels() {
                       // Raddrizzata dentro il pannello, e più larga per non lasciare angoli vuoti
                       <img
                         src={model.cover.url}
+                        style={focusStyle(model.cover.focus)}
                         alt=""
                         loading="lazy"
                         className="absolute top-0 -left-[30%] h-full w-[160%] max-w-none skew-x-6 object-cover object-[50%_58%] brightness-[.82] saturate-[.92] transition-[filter] duration-500 group-data-active:brightness-[.98] group-data-active:saturate-100 lg:skew-x-[9deg]"

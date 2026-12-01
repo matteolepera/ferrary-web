@@ -23,6 +23,8 @@ const fieldLabels: Record<string, string> = {
   email: 'Email',
   alt_text: 'Testo alternativo',
   is_cover: 'Copertina',
+  focus_x: 'Punto focale, orizzontale',
+  focus_y: 'Punto focale, verticale',
   sort_order: 'Posizione',
   vehicle_type: 'Tipo di veicolo',
   body_type: 'Carrozzeria',

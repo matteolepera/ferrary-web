@@ -5,6 +5,7 @@ import {
   reorderImages,
   updateImage,
   uploadImage,
+  type ImageChanges,
   type ImageUpload,
 } from '@/api/admin'
 import type { AdminImage } from '@/types/admin'
@@ -42,14 +43,8 @@ export function useImageActions(versionId: number) {
   })
 
   const update = useMutation({
-    mutationFn: ({
-      id,
-      ...changes
-    }: {
-      id: number
-      alt_text?: { it: string; en?: string }
-      is_cover?: true
-    }) => updateImage(id, changes),
+    mutationFn: ({ id, ...changes }: { id: number } & ImageChanges) =>
+      updateImage(id, changes),
     onSuccess: refresh,
   })
 

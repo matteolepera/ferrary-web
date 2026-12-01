@@ -26,11 +26,19 @@ export type Category = {
   cover?: Image | null
 }
 
+/**
+ * Il punto focale di una foto, in percentuale da 0,0 (in alto a sinistra) a 100,100:
+ * la parte che resta visibile quando una card la ritaglia.
+ */
+export type ImageFocus = { x: number; y: number }
+
 type Image = {
   id: number
   url: string
   alt_text: string
   is_cover: boolean
+  /** Null se non è stato scelto: la foto si ritaglia dal centro */
+  focus: ImageFocus | null
   sort_order: number
 }
 

@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import type { CarModel, Version } from '@/types/catalog'
 import { isShortStory } from '@/components/model/story'
+import { focusStyle } from '@/lib/imageFocus'
 
 type ModelHeroProps = {
   model: CarModel
@@ -58,6 +59,7 @@ export function ModelHero({
       {cover ? (
         <img
           src={cover.url}
+          style={focusStyle(cover.focus)}
           alt={cover.alt_text}
           fetchPriority="high"
           className="absolute inset-0 size-full object-cover brightness-[.9] contrast-[1.05]"

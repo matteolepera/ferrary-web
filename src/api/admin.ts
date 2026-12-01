@@ -7,6 +7,7 @@ import type {
   ActivityFilters,
 } from '@/types/dashboard'
 import type { User, UserRole } from '@/types/auth'
+import type { ImageFocus } from '@/types/catalog'
 import type {
   AdminCarModel,
   AdminCategory,
@@ -301,9 +302,16 @@ export async function uploadImage(
   return response.data.data
 }
 
+/** Cosa si può cambiare di una foto; focus a null la riporta al ritaglio dal centro */
+export type ImageChanges = {
+  alt_text?: { it: string; en?: string }
+  is_cover?: true
+  focus?: ImageFocus | null
+}
+
 export async function updateImage(
   id: number,
-  changes: { alt_text?: { it: string; en?: string }; is_cover?: true },
+  changes: ImageChanges,
 ): Promise<AdminImage> {
   const response = await api.patch<ApiResource<AdminImage>>(
     `/admin/images/${id}`,
