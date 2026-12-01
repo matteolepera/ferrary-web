@@ -1,50 +1,69 @@
 # Ferrary
 
-Il sito di **Ferrary**, l'archivio di tutte le Ferrari, con l'area admin per gestirlo.
-Mostra i dati dell'API, **[ferrary-api](https://github.com/matteolepera/ferrary-api)**, che va installata e avviata prima di questo.
+Il sito dell'archivio **Ferrary**: tutte le Ferrari, dalle stradali alle Formula 1, raccontate modello per modello.
+Comprende il sito pubblico e l'area riservata in cui lo staff cura il catalogo. I dati arrivano da [ferrary-api](https://github.com/matteolepera/ferrary-api).
 
-## Cosa serve
+## Funzionalità
 
-- L'**API accesa**: segui il README di [ferrary-api](https://github.com/matteolepera/ferrary-api) fino al comando `composer dev`.
-- **Node.js**: è già incluso in Laravel Herd, installato per l'API.
+**Sito pubblico**
 
-## Installazione
+- Archivio di oltre 200 modelli, con ricerca, filtri per famiglia, periodo e tipo di veicolo, e ordinamento.
+- Scheda di ogni modello: versioni, dati chiave, scheda tecnica completa, galleria, risultati in gara, designer e piloti, predecessori e successori.
+- La storia della Ferrari su una linea del tempo, decennio per decennio.
+- Cataloghi di motori, designer e piloti.
+- Interfaccia in italiano e in inglese, pensata per desktop e telefono.
 
-Lascia aperto il terminale dell'API e aprine **un secondo**. Esegui i comandi uno alla volta.
+**Area riservata**
 
-**1. Scarica il progetto ed entra nella sua cartella**
+- Pannello con lo stato del catalogo, le pubblicazioni in arrivo e le schede da completare.
+- Editor di modelli, versioni, motori, designer e piloti, organizzato per sezioni.
+- Caricamento e ordinamento delle foto, con anteprima e avanzamento.
+- Pubblicazione immediata o programmata, cestino e ripristino.
+- Gestione dello staff e registro delle modifiche, con azioni visibili in base al ruolo.
+
+L'area riservata è progettata per schermi di almeno 700 pixel.
+
+## Tecnologie
+
+- **React 19** e **TypeScript**, con **Vite**
+- **Tailwind CSS** per lo stile e **Phosphor** per le icone
+- **TanStack Query** per il caricamento e la cache dei dati
+- **React Router** per la navigazione e **i18next** per le traduzioni
+- **Vitest**, **Testing Library** e **MSW** per i test, che simulano l'API
+
+## Architettura
+
+```text
+src/
+├── api/          chiamate all'API, una funzione per endpoint
+├── hooks/        dati e azioni per i componenti, con cache e aggiornamenti
+├── components/   interfaccia del sito pubblico e dell'area riservata (admin/)
+├── pages/        una pagina per indirizzo, pubbliche e admin
+├── i18n/         testi in italiano e in inglese
+└── types/        forma dei dati ricevuti dall'API
+```
+
+In sviluppo Vite inoltra all'API le richieste `/api`, `/sanctum` e `/storage`: il browser comunica con un solo indirizzo e il login dello staff funziona senza configurazioni aggiuntive.
+
+## Avvio in locale
+
+Requisiti: Node.js 20.19 o successivo, e [ferrary-api](https://github.com/matteolepera/ferrary-api) avviata su `localhost:8000`.
 
 ```bash
 git clone https://github.com/matteolepera/ferrary-web.git
 cd ferrary-web
-```
-
-Non hai Git? Su GitHub premi **Code → Download ZIP**, estrai la cartella e, nel terminale, entraci con `cd`.
-
-**2. Scarica le librerie del progetto**
-
-```bash
 npm install
-```
-
-Un avviso `npm warn install-scripts` su **msw** è normale e si può ignorare.
-
-## Avvio
-
-```bash
 npm run dev
 ```
 
-Il sito è su <http://localhost:5173> finché il terminale resta aperto.
-L'area admin è su <http://localhost:5173/admin>: entra con `MASTER_EMAIL` e `MASTER_PASSWORD` scelte nel file `.env` dell'API.
+Il sito è disponibile su <http://localhost:5173>, e l'area riservata su <http://localhost:5173/admin>.
 
-## Se qualcosa non va
+## Comandi utili
 
-- **Le auto non compaiono**: l'API è spenta, avviala con `composer dev` nella sua cartella.
-- **Il login non funziona**: apri il sito proprio da <http://localhost:5173>, non da `127.0.0.1` né da un'altra porta.
-- **`npm` non trovato**: chiudi e riapri il terminale.
+| Comando         | Descrizione                                    |
+| --------------- | ---------------------------------------------- |
+| `npm run dev`   | Avvia il server di sviluppo                    |
+| `npm run check` | Formattazione, lint, controllo dei tipi e test |
+| `npm run build` | Crea la versione di produzione in `dist/`      |
 
-## Per gli sviluppatori
-
-`npm run check` controlla il codice ed esegue i test, che non hanno bisogno dell'API.
-`npm run build` prepara il sito da pubblicare in `dist/`: prima indica l'indirizzo dell'API in `VITE_API_URL`, nel file `.env`, e quello del sito in `FRONTEND_URL` e `SANCTUM_STATEFUL_DOMAINS`, nel `.env` dell'API.
+Per la produzione, imposta in `.env` l'indirizzo dell'API (`VITE_API_URL`) e, nell'API, quello del sito (`FRONTEND_URL` e `SANCTUM_STATEFUL_DOMAINS`).
