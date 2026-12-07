@@ -171,13 +171,13 @@ export function HistoryPage() {
                               "after:absolute after:bottom-1.5 after:left-1/2 after:h-[3px] after:w-3.5 after:-translate-x-1/2 after:-skew-x-[28deg] after:content-['']",
                               'after:bg-rosso-acceso after:shadow-[0_0_8px_rgba(255,59,48,0.7)]',
                             ].join(' ')
-                          : 'text-neutral-500 hover:text-white',
+                          : 'text-neutral-400 hover:text-white',
                       ].join(' ')}
                     >
                       {shortDecade(decade)}
                       <span
                         aria-hidden="true"
-                        className="mt-0.5 font-sans text-[0.5625rem] font-semibold tracking-[0.14em] text-neutral-600"
+                        className="mt-0.5 font-sans text-[0.6875rem] font-semibold tracking-[0.14em] text-neutral-400"
                       >
                         {models.length}
                       </span>
@@ -254,7 +254,7 @@ export function HistoryPage() {
             <dl className="mt-5 flex flex-wrap gap-x-6 gap-y-3">
               {statsOf(models).map((stat) => (
                 <div key={stat.key} className="flex flex-col-reverse">
-                  <dt className="text-[0.625rem] font-semibold tracking-[0.16em] text-neutral-500 uppercase">
+                  <dt className="text-[0.6875rem] font-semibold tracking-[0.16em] text-neutral-400 uppercase">
                     {stat.label}
                   </dt>
                   <dd className="font-display text-2xl font-extrabold tracking-[-0.02em]">
@@ -265,15 +265,17 @@ export function HistoryPage() {
             </dl>
           </div>
 
-          {/* Anno per anno: anche gli anni vuoti, perché anche i vuoti raccontano qualcosa */}
+          {/* Anno per anno: anche gli anni vuoti, perché anche i vuoti raccontano qualcosa.
+              Sono tacche di un righello: si vedono appena, e i lettori di schermo le saltano */}
           <ol>
             {years.map(({ year, models: ofYear }) => (
               <li
                 key={year}
+                aria-hidden={ofYear.length === 0 || undefined}
                 className="grid grid-cols-[3.5rem_1fr] items-start gap-4 border-b border-white/[0.05] py-3 first:pt-0 md:grid-cols-[4.5rem_1fr]"
               >
                 <span
-                  className={`font-display pt-1.5 text-base font-extrabold tabular-nums md:text-lg ${ofYear.length > 0 ? 'text-neutral-500' : 'text-neutral-800'}`}
+                  className={`font-display pt-1.5 text-base font-extrabold tabular-nums md:text-lg ${ofYear.length > 0 ? 'text-neutral-300' : 'text-neutral-700'}`}
                 >
                   {year}
                 </span>

@@ -57,7 +57,7 @@ export function SearchResults({
               )}
             </span>
             <span className="min-w-0 flex-1 truncate">{model.name}</span>
-            <span className="shrink-0 text-[0.625rem] font-semibold tracking-[0.16em] text-neutral-500 uppercase">
+            <span className="shrink-0 text-[0.6875rem] font-semibold tracking-[0.16em] text-neutral-400 uppercase">
               {[model.category?.name, model.first_year]
                 .filter(Boolean)
                 .join(' · ')}

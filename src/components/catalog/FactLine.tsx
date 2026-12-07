@@ -23,7 +23,7 @@ export function FactLine({ facts }: { facts: Fact[] }) {
           // perché dentro un <dl> stanno solo <dt> e <dd>
           className="relative pr-6 not-first:pl-6 not-first:before:absolute not-first:before:inset-y-0 not-first:before:left-0 not-first:before:w-px not-first:before:-skew-x-[20deg] not-first:before:bg-white/14 not-first:before:content-[''] md:pr-9 md:not-first:pl-9"
         >
-          <dt className="flex items-center gap-2.5 text-[0.5625rem] font-semibold tracking-[0.2em] text-neutral-400 uppercase md:text-[0.625rem]">
+          <dt className="flex items-center gap-2.5 text-[0.6875rem] font-semibold tracking-[0.2em] text-neutral-400 uppercase">
             {/* Il segno rosso obliquo, come nella barra della Y */}
             <span
               aria-hidden="true"

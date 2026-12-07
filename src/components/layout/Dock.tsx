@@ -17,7 +17,7 @@ import { Eyebrow } from '@/components/ui/Eyebrow'
 // Su mobile icona sopra e etichetta sotto; dal tablet in su sulla stessa riga
 const itemClass = [
   'relative flex h-14 flex-col items-center justify-center gap-1 transition-colors',
-  'text-[0.625rem] font-semibold tracking-wide',
+  'text-[0.6875rem] font-semibold tracking-wide',
   'md:flex-row md:gap-2 md:text-xs md:tracking-[0.14em] md:uppercase',
   'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-rosso-acceso',
 ].join(' ')

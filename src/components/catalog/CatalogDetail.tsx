@@ -60,7 +60,7 @@ export function CatalogDetail({
           <nav aria-label={t('model.breadcrumb')}>
             <Link
               to={back.to}
-              className="group focus-visible:outline-rosso-acceso inline-flex h-9 items-center gap-2 rounded-[3px] rounded-tl-[12px] border border-white/12 bg-neutral-900/60 pr-4 pl-3 text-[0.625rem] font-semibold tracking-[0.18em] text-neutral-200 uppercase backdrop-blur-md transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 md:text-[0.6875rem]"
+              className="group focus-visible:outline-rosso-acceso inline-flex h-9 items-center gap-2 rounded-[3px] rounded-tl-[12px] border border-white/12 bg-neutral-900/60 pr-4 pl-3 text-[0.6875rem] font-semibold tracking-[0.18em] text-neutral-200 uppercase backdrop-blur-md transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4"
             >
               <ArrowLeftIcon
                 size={14}
@@ -108,9 +108,9 @@ export function CatalogDetail({
             className="font-display text-[1.75rem] leading-none font-extrabold tracking-[-0.03em] md:text-4xl"
           >
             {t('catalogs.works')}{' '}
-            <span className="text-neutral-600">{versions.length}</span>
+            <span className="text-neutral-500">{versions.length}</span>
           </h2>
-          <p className="text-[0.8125rem] text-neutral-500">
+          <p className="text-[0.8125rem] text-neutral-400">
             {t('catalogs.byYear')}
           </p>
         </div>

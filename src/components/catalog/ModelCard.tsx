@@ -59,7 +59,7 @@ export function ModelCard({ model }: ModelCardProps) {
         className="absolute inset-0 bg-[radial-gradient(ellipse_55%_45%_at_50%_0%,rgba(255,255,255,0.16),transparent_70%)] opacity-0 transition-opacity duration-500 group-hover:opacity-100"
       />
 
-      <div className="absolute inset-x-6 top-5 flex items-center justify-between text-[0.625rem] font-semibold tracking-[0.2em] uppercase md:top-6">
+      <div className="absolute inset-x-6 top-5 flex items-center justify-between text-[0.6875rem] font-semibold tracking-[0.2em] uppercase md:top-6">
         <span className="flex items-center gap-2.5 text-neutral-300">
           {/* Il segno rosso obliquo, come nella barra della Y */}
           <span
@@ -87,7 +87,7 @@ export function ModelCard({ model }: ModelCardProps) {
           <dl className="mt-4 flex gap-5 border-t border-white/10 pt-3.5">
             {stats.map((stat) => (
               <div key={stat.key} className="flex flex-col-reverse">
-                <dt className="mt-1 text-[0.5625rem] font-semibold tracking-[0.18em] text-neutral-500 uppercase">
+                <dt className="mt-1 text-[0.6875rem] font-semibold tracking-[0.18em] text-neutral-400 uppercase">
                   {stat.label}
                 </dt>
                 <dd className="font-display text-lg font-extrabold tracking-[-0.02em]">

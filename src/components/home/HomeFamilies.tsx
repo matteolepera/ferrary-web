@@ -131,7 +131,7 @@ export function HomeFamilies() {
             className="font-display mt-4 text-[2.625rem] leading-[0.98] font-extrabold tracking-[-0.04em] md:text-6xl lg:mt-5"
           >
             <span className="block">{t('home.families.titleStart')}</span>{' '}
-            <span className="block text-neutral-600">
+            <span className="block text-neutral-500">
               {t('home.families.titleEnd')}
             </span>
           </h2>
@@ -217,14 +217,14 @@ export function HomeFamilies() {
                     id={`famiglie-${group.key}`}
                     className={[
                       'text-[0.6875rem] font-semibold tracking-[0.2em] text-neutral-200 uppercase',
-                      'md:font-display md:absolute md:bottom-0 md:left-4 md:rotate-180 md:text-[1.875rem] md:leading-none md:font-extrabold md:tracking-[-0.02em] md:whitespace-nowrap md:text-neutral-600 md:normal-case md:[writing-mode:vertical-rl]',
+                      'md:font-display md:absolute md:bottom-0 md:left-4 md:rotate-180 md:text-[1.875rem] md:leading-none md:font-extrabold md:tracking-[-0.02em] md:whitespace-nowrap md:text-neutral-500 md:normal-case md:[writing-mode:vertical-rl]',
                     ].join(' ')}
                   >
                     {t(`archive.groups.${group.key}`)}
                   </h3>
                   <span
                     aria-hidden="true"
-                    className="text-[0.6875rem] font-semibold text-neutral-500 tabular-nums md:absolute md:top-4 md:left-5 md:text-[0.625rem] md:tracking-[0.16em]"
+                    className="text-[0.6875rem] font-semibold text-neutral-400 tabular-nums md:absolute md:top-4 md:left-5 md:tracking-[0.16em]"
                   >
                     {group.categories.length}
                   </span>
@@ -276,7 +276,7 @@ export function HomeFamilies() {
                         />
 
                         {/* In alto: il segno del gruppo e quanti modelli */}
-                        <span className="absolute inset-x-6 top-5 flex items-center gap-2.5 text-[0.625rem] font-semibold tracking-[0.2em] text-neutral-300 uppercase md:top-6">
+                        <span className="absolute inset-x-6 top-5 flex items-center gap-2.5 text-[0.6875rem] font-semibold tracking-[0.2em] text-neutral-300 uppercase md:top-6">
                           <span
                             aria-hidden="true"
                             className={`h-[3px] w-3 shrink-0 -skew-x-[28deg] ${GROUP_MARK[group.key]}`}

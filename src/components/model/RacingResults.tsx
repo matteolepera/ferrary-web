@@ -39,7 +39,7 @@ const COLUMNS = [
 ] as const
 
 const headerClass =
-  'px-4 py-3 text-left text-[0.625rem] font-semibold tracking-[0.2em] text-neutral-400 uppercase'
+  'px-4 py-3 text-left text-[0.6875rem] font-semibold tracking-[0.2em] text-neutral-400 uppercase'
 const cellClass = 'px-4 py-4 text-right text-sm tabular-nums'
 
 /**
@@ -101,7 +101,7 @@ export function RacingResults({ version }: RacingResultsProps) {
           <dl className="mt-8 grid grid-cols-3 gap-4 md:max-w-2xl">
             {summary.map((item) => (
               <div key={item.key}>
-                <dt className="text-[0.625rem] font-semibold tracking-[0.2em] text-neutral-400 uppercase">
+                <dt className="text-[0.6875rem] font-semibold tracking-[0.2em] text-neutral-400 uppercase">
                   {item.label}
                 </dt>
                 <dd className="font-display mt-2 text-4xl leading-none font-extrabold tracking-[-0.035em] md:text-6xl">

@@ -172,7 +172,7 @@ export function CatalogIndex({
             value={search}
             placeholder={t('catalogs.searchPlaceholder')}
             onChange={(event) => setSearch(event.target.value)}
-            className="h-full w-full bg-transparent pr-8 pl-12 text-[0.9375rem] text-neutral-100 placeholder:text-neutral-500 focus-visible:outline-none"
+            className="h-full w-full bg-transparent pr-8 pl-12 text-[0.9375rem] text-neutral-100 placeholder:text-neutral-400 focus-visible:outline-none"
           />
         </label>
 
@@ -285,10 +285,10 @@ export function CatalogIndex({
               id={`lettera-${letter}-titolo`}
               className="flex items-baseline gap-4"
             >
-              <span className="font-display text-5xl leading-none font-extrabold text-neutral-800 md:text-6xl">
+              <span className="font-display text-5xl leading-none font-extrabold text-neutral-500 md:text-6xl">
                 {letter}
               </span>
-              <span className="text-xs tracking-[0.16em] text-neutral-500 uppercase">
+              <span className="text-xs tracking-[0.16em] text-neutral-400 uppercase">
                 {label(members.length)}
               </span>
             </h2>

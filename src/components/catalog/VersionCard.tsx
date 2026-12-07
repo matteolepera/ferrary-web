@@ -61,7 +61,7 @@ export function VersionCard({ version, meta }: VersionCardProps) {
         />
       )}
 
-      <div className="absolute inset-x-6 top-5 flex items-center justify-between gap-4 text-[0.625rem] font-semibold tracking-[0.2em] uppercase md:top-6">
+      <div className="absolute inset-x-6 top-5 flex items-center justify-between gap-4 text-[0.6875rem] font-semibold tracking-[0.2em] uppercase md:top-6">
         <span className="flex min-w-0 items-center gap-2.5 text-neutral-300">
           {/* Il segno rosso obliquo, come nella barra della Y */}
           <span

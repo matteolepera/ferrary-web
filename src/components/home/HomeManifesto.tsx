@@ -12,7 +12,7 @@ export function HomeManifesto() {
       <Eyebrow>{t('home.manifesto.eyebrow')}</Eyebrow>
       <h2 className="font-display mt-3.5 text-[2.125rem] leading-[1.05] font-extrabold tracking-[-0.035em] md:mt-4 md:text-[3.25rem] lg:text-[clamp(2.5rem,5.4vw,5rem)] lg:leading-[1.02]">
         <span className="block">{t('home.manifesto.titleStart')}</span>
-        <span className="block text-neutral-600">
+        <span className="block text-neutral-500">
           {t('home.manifesto.titleEnd')}
         </span>
       </h2>

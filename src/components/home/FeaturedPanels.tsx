@@ -39,7 +39,7 @@ export function FeaturedPanels() {
             className="font-display mt-4 text-[2.625rem] leading-[0.98] font-extrabold tracking-[-0.04em] md:text-6xl lg:mt-5"
           >
             <span className="block">{t('home.featured.titleStart')}</span>
-            <span className="block text-neutral-600">
+            <span className="block text-neutral-500">
               {t('home.featured.titleEnd')}
             </span>
           </h2>
@@ -152,7 +152,7 @@ export function FeaturedPanels() {
                       Per questo i testi in alto rientrano di più, e la freccia in basso quasi per niente
                     */}
                     <div className="absolute inset-0 skew-x-6 pt-7 pr-6 pb-7 pl-12 lg:skew-x-[9deg] lg:pl-16">
-                      <p className="flex items-center gap-2.5 text-[0.625rem] font-semibold tracking-[0.24em] text-neutral-300 uppercase">
+                      <p className="flex items-center gap-2.5 text-[0.6875rem] font-semibold tracking-[0.24em] text-neutral-300 uppercase">
                         <span
                           aria-hidden="true"
                           className="bg-rosso-acceso h-[3px] w-3 shrink-0 -skew-x-[28deg] shadow-[0_0_8px_rgba(255,59,48,0.6)]"
