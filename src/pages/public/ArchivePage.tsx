@@ -203,9 +203,22 @@ export function ArchivePage() {
           text={t('archive.emptyHint')}
           action={
             hasFilters ? (
-              <Button variant="ctaGhost" onClick={clearFilters}>
-                {t('archive.clear')}
-              </Button>
+              <div className="flex flex-col gap-3 sm:flex-row">
+                {/* Il nome scritto non esiste: proponiamo il più vicino, un tocco e si cerca quello */}
+                {meta?.suggestion && (
+                  <Button
+                    variant="cta"
+                    onClick={() =>
+                      setFilters({ search: meta.suggestion ?? undefined })
+                    }
+                  >
+                    {t('common.didYouMean', { name: meta.suggestion })}
+                  </Button>
+                )}
+                <Button variant="ctaGhost" onClick={clearFilters}>
+                  {t('archive.clear')}
+                </Button>
+              </div>
             ) : undefined
           }
         />

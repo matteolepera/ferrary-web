@@ -58,7 +58,7 @@ export function FactStrip({
                 key={item.key}
                 className="py-6 pr-3 pl-3 first:pl-0 md:py-9 md:pr-8 md:pl-8"
               >
-                <dt className="flex items-center gap-2.5 text-[0.5625rem] font-semibold tracking-[0.16em] text-neutral-400 uppercase md:text-[0.625rem] md:tracking-[0.22em]">
+                <dt className="flex items-center gap-2.5 text-[0.6875rem] font-semibold tracking-[0.16em] text-neutral-400 uppercase md:tracking-[0.22em]">
                   {/* Il segno rosso obliquo, come nella barra della Y */}
                   <span
                     aria-hidden="true"
@@ -92,7 +92,7 @@ export function FactStrip({
           >
             {caption.map((item) => (
               <div key={item.key}>
-                <dt className="text-[0.625rem] font-semibold tracking-[0.2em] text-neutral-500 uppercase">
+                <dt className="text-[0.6875rem] font-semibold tracking-[0.2em] text-neutral-400 uppercase">
                   {item.label}
                 </dt>
                 <dd className="font-display mt-1.5 text-[0.9375rem] font-bold tracking-[-0.02em] md:text-lg">

@@ -52,7 +52,7 @@ export function MobileSearch({ onClose }: MobileSearchProps) {
             value={search.term}
             onChange={(event) => search.change(event.target.value)}
             onKeyDown={search.onKeyDown}
-            className="h-full min-w-0 flex-1 bg-transparent text-base text-neutral-100 placeholder:text-neutral-500 focus:outline-none"
+            className="h-full min-w-0 flex-1 bg-transparent text-base text-neutral-100 placeholder:text-neutral-400 focus:outline-none"
           />
         </div>
         <button
@@ -72,8 +72,10 @@ export function MobileSearch({ onClose }: MobileSearchProps) {
             active={search.active}
             typed={search.typed}
             empty={search.empty}
+            suggestion={search.suggestion}
             onOpenModel={search.openModel}
             onOpenAll={search.openAll}
+            onSuggestion={search.applySuggestion}
           />
         </div>
       )}

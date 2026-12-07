@@ -53,7 +53,7 @@ test('mette le Ferrari nella riga del loro anno, anche con gli anni vuoti in mez
 
   const decade = within(await screen.findByRole('region', { name: "Anni '50" }))
   const rows = decade
-    .getAllByRole('listitem')
+    .getAllByRole('listitem', { hidden: true })
     .filter((row) => /^\d{4}/.test(row.textContent ?? ''))
 
   // Dal 1950 al 1953: quattro righe, con il 1951 e il 1952 vuoti
@@ -62,6 +62,13 @@ test('mette le Ferrari nella riga del loro anno, anche con gli anni vuoti in mez
     '1951',
     '1952',
     '1953',
+  ])
+  // Gli anni vuoti si vedono, ma i lettori di schermo li saltano
+  expect(rows.map((row) => row.getAttribute('aria-hidden'))).toEqual([
+    null,
+    'true',
+    'true',
+    null,
   ])
   expect(decade.getByRole('link', { name: '125 F1' })).toHaveAttribute(
     'href',

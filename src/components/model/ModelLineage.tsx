@@ -13,7 +13,7 @@ const plateClass = [
   '[clip-path:polygon(0_0,100%_0,100%_calc(100%-16px),calc(100%-16px)_100%,0_100%)]',
 ].join(' ')
 
-const labelClass = 'text-[0.625rem] font-semibold tracking-[0.2em] uppercase'
+const labelClass = 'text-[0.6875rem] font-semibold tracking-[0.2em] uppercase'
 const nameClass =
   'font-display mt-1.5 text-2xl leading-tight font-extrabold tracking-[-0.035em] md:text-[1.75rem]'
 

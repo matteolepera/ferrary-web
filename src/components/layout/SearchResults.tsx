@@ -8,13 +8,16 @@ type SearchResultsProps = {
   active: number
   typed: string
   empty: boolean
+  /** Il nome più vicino, quando quello scritto non esiste */
+  suggestion: string | null
   onOpenModel: (slug: string) => void
   onOpenAll: () => void
+  onSuggestion: () => void
 }
 
 /**
  * I suggerimenti della ricerca veloce: i modelli, con la miniatura, la famiglia e l'anno,
- * e in fondo l'accesso a tutti i risultati nell'archivio.
+ * e in fondo l'accesso a tutti i risultati nell'archivio. Senza risultati, il nome più vicino.
  */
 export function SearchResults({
   listId,
@@ -22,8 +25,10 @@ export function SearchResults({
   active,
   typed,
   empty,
+  suggestion,
   onOpenModel,
   onOpenAll,
+  onSuggestion,
 }: SearchResultsProps) {
   const { t } = useTranslation()
 
@@ -57,7 +62,7 @@ export function SearchResults({
               )}
             </span>
             <span className="min-w-0 flex-1 truncate">{model.name}</span>
-            <span className="shrink-0 text-[0.625rem] font-semibold tracking-[0.16em] text-neutral-500 uppercase">
+            <span className="shrink-0 text-[0.6875rem] font-semibold tracking-[0.16em] text-neutral-400 uppercase">
               {[model.category?.name, model.first_year]
                 .filter(Boolean)
                 .join(' · ')}
@@ -72,15 +77,31 @@ export function SearchResults({
         </p>
       )}
 
-      <button
-        type="button"
-        onPointerDown={(event) => event.preventDefault()}
-        onClick={onOpenAll}
-        className="text-rosso-acceso flex w-full items-center justify-between rounded-[2px] px-3 py-3 text-[0.6875rem] font-semibold tracking-[0.16em] uppercase hover:bg-white/5"
-      >
-        {t('nav.searchAll', { term: typed })}
-        <span aria-hidden="true">Invio ↵</span>
-      </button>
+      {/* Invio cerca il nome suggerito: è lui l'azione principale */}
+      {suggestion && (
+        <button
+          type="button"
+          onPointerDown={(event) => event.preventDefault()}
+          onClick={onSuggestion}
+          className="text-rosso-acceso flex w-full items-center justify-between rounded-[2px] px-3 py-3 text-[0.6875rem] font-semibold tracking-[0.16em] uppercase hover:bg-white/5"
+        >
+          {t('common.didYouMean', { name: suggestion })}
+          <span aria-hidden="true">Invio ↵</span>
+        </button>
+      )}
+
+      {/* Un archivio vuoto non vale il viaggio: il link c'è solo se ha qualcosa da mostrare */}
+      {!empty && (
+        <button
+          type="button"
+          onPointerDown={(event) => event.preventDefault()}
+          onClick={onOpenAll}
+          className="text-rosso-acceso flex w-full items-center justify-between rounded-[2px] px-3 py-3 text-[0.6875rem] font-semibold tracking-[0.16em] uppercase hover:bg-white/5"
+        >
+          {t('nav.searchAll', { term: typed })}
+          <span aria-hidden="true">Invio ↵</span>
+        </button>
+      )}
     </>
   )
 }

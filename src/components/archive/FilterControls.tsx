@@ -111,7 +111,7 @@ export function FilterControls({ filters, onChange }: FilterControlsProps) {
                 aria-pressed={active}
                 onClick={() => onChange({ powertrain })}
                 className={[
-                  'relative text-[0.625rem] font-semibold tracking-[0.14em] uppercase transition-colors md:text-[0.6875rem]',
+                  'relative text-[0.6875rem] font-semibold tracking-[0.14em] uppercase transition-colors',
                   'focus-visible:outline-rosso-acceso focus-visible:outline-2 focus-visible:-outline-offset-4',
                   // Le linee inclinate tra una scelta e l'altra
                   place > 0
@@ -123,7 +123,7 @@ export function FilterControls({ filters, onChange }: FilterControlsProps) {
                         "after:absolute after:bottom-2 after:left-1/2 after:h-[3px] after:w-3.5 after:-translate-x-1/2 after:-skew-x-[28deg] after:content-['']",
                         'after:bg-rosso-acceso after:shadow-[0_0_8px_rgba(255,59,48,0.7)]',
                       ].join(' ')
-                    : 'text-neutral-500 hover:text-white',
+                    : 'text-neutral-400 hover:text-white',
                 ].join(' ')}
               >
                 {powertrainLabel(powertrain)}
@@ -188,7 +188,7 @@ export function FilterControls({ filters, onChange }: FilterControlsProps) {
                 className={[
                   'font-display h-9 text-[0.6875rem] font-bold tabular-nums transition-colors md:text-xs',
                   'focus-visible:outline-rosso-acceso focus-visible:outline-2 focus-visible:-outline-offset-2',
-                  inside ? 'text-white' : 'text-neutral-600 hover:text-white',
+                  inside ? 'text-white' : 'text-neutral-400 hover:text-white',
                 ].join(' ')}
               >
                 {shortDecade(decade)}

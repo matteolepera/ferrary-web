@@ -49,7 +49,7 @@ export function YSegments({
                     "after:absolute after:bottom-2 after:left-1/2 after:h-[3px] after:w-3.5 after:-translate-x-1/2 after:-skew-x-[28deg] after:content-['']",
                     'after:bg-rosso-acceso after:shadow-[0_0_8px_rgba(255,59,48,0.7)]',
                   ].join(' ')
-                : 'text-neutral-500 hover:text-white',
+                : 'text-neutral-400 hover:text-white',
             ].join(' ')}
           >
             {option.label}

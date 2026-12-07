@@ -36,7 +36,7 @@ export function ArchiveSelect({
         // Visibile ma nascosta ai lettori di schermo: il menu ha già il suo nome completo
         <span
           aria-hidden="true"
-          className="hidden text-[0.625rem] font-semibold tracking-[0.18em] text-neutral-500 uppercase md:inline"
+          className="hidden text-[0.6875rem] font-semibold tracking-[0.18em] text-neutral-400 uppercase md:inline"
         >
           {prefix}
         </span>

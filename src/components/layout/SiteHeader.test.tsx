@@ -1,5 +1,8 @@
 import { fireEvent, screen, within } from '@testing-library/react'
 import { renderRoute } from '@/test/utils'
+import { http, HttpResponse } from 'msw'
+import { server } from '@/test/server'
+import { modelsPage } from '@/test/fixtures'
 
 /** La navigazione principale, quando la pagina è arrivata */
 const mainNav = async () =>
@@ -64,6 +67,40 @@ test("cerca nella barra, e Invio apre l'archivio con tutti i risultati", async (
 
   // L'archivio, con la ricerca già scritta nel suo campo
   expect(await screen.findByLabelText('Cerca per nome')).toHaveValue('F40')
+})
+
+test('se il nome non esiste, Invio cerca quello più vicino', async () => {
+  server.use(
+    http.get('http://localhost:8000/api/models', ({ request }) => {
+      // Come il backend: "testarosa" non trova niente, "Testarossa" sì
+      const search = new URL(request.url).searchParams.get('search')
+      if (search === 'Testarossa') return HttpResponse.json(modelsPage)
+
+      return HttpResponse.json({
+        ...modelsPage,
+        data: [],
+        meta: { ...modelsPage.meta, total: 0, suggestion: 'Testarossa' },
+      })
+    }),
+  )
+  renderRoute('/storia')
+
+  fireEvent.click((await mainNav()).getByRole('button', { name: 'Cerca' }))
+  const field = screen.getByRole('combobox', { name: "Cerca nell'archivio" })
+  fireEvent.change(field, { target: { value: 'testarosa' } })
+
+  expect(
+    await screen.findByRole('button', { name: /Forse cercavi «Testarossa»\?/ }),
+  ).toBeInTheDocument()
+  // Niente link a un archivio vuoto
+  expect(
+    screen.queryByRole('button', { name: /Tutti i risultati/ }),
+  ).not.toBeInTheDocument()
+
+  fireEvent.keyDown(field, { key: 'Enter' })
+
+  expect(field).toHaveValue('Testarossa')
+  expect(await screen.findByRole('option', { name: /F40/ })).toBeInTheDocument()
 })
 
 test('Esc chiude la ricerca e riporta le voci', async () => {

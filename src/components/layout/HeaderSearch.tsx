@@ -59,14 +59,14 @@ export function HeaderSearch({ onClose }: HeaderSearchProps) {
         value={search.term}
         onChange={(event) => search.change(event.target.value)}
         onKeyDown={search.onKeyDown}
-        className="h-11 flex-1 bg-transparent text-[0.9375rem] text-neutral-100 placeholder:text-neutral-500 focus:outline-none"
+        className="h-11 flex-1 bg-transparent text-[0.9375rem] text-neutral-100 placeholder:text-neutral-400 focus:outline-none"
       />
 
       <button
         type="button"
         aria-label={t('nav.searchClose')}
         onClick={onClose}
-        className="shrink-0 rounded-[2px] border border-white/15 px-2.5 py-1 text-[0.625rem] font-semibold tracking-[0.14em] text-neutral-400 uppercase transition-colors hover:border-white/40 hover:text-white"
+        className="shrink-0 rounded-[2px] border border-white/15 px-2.5 py-1 text-[0.6875rem] font-semibold tracking-[0.14em] text-neutral-400 uppercase transition-colors hover:border-white/40 hover:text-white"
       >
         Esc
       </button>
@@ -80,8 +80,10 @@ export function HeaderSearch({ onClose }: HeaderSearchProps) {
             active={search.active}
             typed={search.typed}
             empty={search.empty}
+            suggestion={search.suggestion}
             onOpenModel={search.openModel}
             onOpenAll={search.openAll}
+            onSuggestion={search.applySuggestion}
           />
         </div>
       )}

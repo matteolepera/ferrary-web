@@ -30,7 +30,7 @@ export function VersionStory({ version }: VersionStoryProps) {
         <p className="font-display mt-4 text-[2rem] leading-none font-extrabold tracking-[-0.035em] md:text-[2.5rem]">
           {version.name}
         </p>
-        <p className="font-display mt-1 text-[2rem] leading-none font-extrabold tracking-[-0.035em] text-neutral-600 md:text-[2.5rem]">
+        <p className="font-display mt-1 text-[2rem] leading-none font-extrabold tracking-[-0.035em] text-neutral-500 md:text-[2.5rem]">
           {version.years.start}
         </p>
       </div>

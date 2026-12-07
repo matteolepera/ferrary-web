@@ -83,7 +83,7 @@ export function ModelHero({
         aria-label={t('model.breadcrumb')}
         className="relative mx-auto w-full max-w-[1360px] px-5 pt-8 md:px-10 md:pt-10 lg:pt-28"
       >
-        <ol className="inline-flex h-9 items-center rounded-[3px] rounded-tl-[12px] border border-white/12 bg-neutral-900/60 pr-4 pl-3 text-[0.625rem] font-semibold tracking-[0.18em] uppercase backdrop-blur-md md:text-[0.6875rem]">
+        <ol className="inline-flex h-9 items-center rounded-[3px] rounded-tl-[12px] border border-white/12 bg-neutral-900/60 pr-4 pl-3 text-[0.6875rem] font-semibold tracking-[0.18em] uppercase backdrop-blur-md">
           <li>
             <Link
               to="/modelli"
