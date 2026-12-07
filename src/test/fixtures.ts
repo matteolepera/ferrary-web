@@ -1,4 +1,4 @@
-import type { Paginated } from '@/types/api'
+import type { ModelsPage } from '@/api/models'
 import type {
   CarModel,
   Version,
@@ -216,7 +216,7 @@ export const sf90Detail: CarModel = {
   successors: [],
 }
 
-export const modelsPage: Paginated<CarModel> = {
+export const modelsPage: ModelsPage = {
   data: [f40, sf90],
   links: { first: null, last: null, prev: null, next: null },
   meta: {
@@ -226,6 +226,7 @@ export const modelsPage: Paginated<CarModel> = {
     total: 2,
     from: 1,
     to: 2,
+    suggestion: null,
   },
 }
 

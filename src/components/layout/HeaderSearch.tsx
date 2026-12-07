@@ -80,8 +80,10 @@ export function HeaderSearch({ onClose }: HeaderSearchProps) {
             active={search.active}
             typed={search.typed}
             empty={search.empty}
+            suggestion={search.suggestion}
             onOpenModel={search.openModel}
             onOpenAll={search.openAll}
+            onSuggestion={search.applySuggestion}
           />
         </div>
       )}

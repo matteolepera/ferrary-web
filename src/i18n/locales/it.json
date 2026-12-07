@@ -2,7 +2,8 @@
   "common": {
     "retry": "Riprova",
     "backHome": "Torna all'inizio",
-    "noResults": "Nessun risultato"
+    "noResults": "Nessun risultato",
+    "didYouMean": "Forse cercavi «{{name}}»?"
   },
   "language": {
     "label": "Lingua"

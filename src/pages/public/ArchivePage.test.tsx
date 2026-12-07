@@ -106,6 +106,33 @@ test("scorre le pagine dell'archivio", async () => {
   expect(await screen.findByText('Pagina 2 di 3')).toBeInTheDocument()
 })
 
+test('se il nome non esiste propone quello più vicino', async () => {
+  server.use(
+    http.get('http://localhost:8000/api/models', ({ request }) => {
+      // Come il backend: "testarosa" non trova niente, "Testarossa" sì
+      const search = new URL(request.url).searchParams.get('search')
+      if (search === 'Testarossa') return HttpResponse.json(modelsPage)
+
+      return HttpResponse.json({
+        ...modelsPage,
+        data: [],
+        meta: { ...modelsPage.meta, total: 0, suggestion: 'Testarossa' },
+      })
+    }),
+  )
+
+  renderRoute('/modelli?search=testarosa')
+
+  fireEvent.click(
+    await screen.findByRole('button', { name: 'Forse cercavi «Testarossa»?' }),
+  )
+
+  expect(
+    await screen.findByRole('heading', { name: 'F40' }),
+  ).toBeInTheDocument()
+  expect(screen.getByRole('searchbox')).toHaveValue('Testarossa')
+})
+
 test('senza risultati propone di azzerare i filtri', async () => {
   server.use(
     http.get('http://localhost:8000/api/models', () =>

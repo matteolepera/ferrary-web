@@ -10,7 +10,7 @@ const MAX_RESULTS = 5
 
 /**
  * La ricerca veloce, condivisa da barra del desktop e dock: il testo, i modelli che corrispondono,
- * la scelta con le frecce e l'apertura con Invio.
+ * la scelta con le frecce, l'apertura con Invio e, se il nome non esiste, il più vicino.
  */
 export function useQuickSearch(onClose: () => void) {
   const { i18n } = useTranslation()
@@ -29,6 +29,12 @@ export function useQuickSearch(onClose: () => void) {
     placeholderData: keepPreviousData,
   })
   const results = search ? (data?.data.slice(0, MAX_RESULTS) ?? []) : []
+  // Nessun risultato: lo diciamo solo quando la risposta è arrivata, non mentre arriva
+  const empty = search.length > 0 && !isFetching && results.length === 0
+  // E solo per il testo che si vede: mentre si scrive, la risposta è ancora quella di prima
+  const answered = empty && search === typed
+  // Il nome scritto non esiste: il più vicino, per il "Forse cercavi…"
+  const suggestion = answered ? (data?.meta.suggestion ?? null) : null
 
   function change(value: string) {
     setTerm(value)
@@ -42,6 +48,10 @@ export function useQuickSearch(onClose: () => void) {
 
   const openModel = (slug: string) => go(`/modelli/${slug}`)
   const openAll = () => go(`/modelli?search=${encodeURIComponent(typed)}`)
+
+  function applySuggestion() {
+    if (suggestion) change(suggestion)
+  }
 
   function onKeyDown(event: KeyboardEvent<HTMLInputElement>) {
     if (event.key === 'Escape') {
@@ -57,6 +67,8 @@ export function useQuickSearch(onClose: () => void) {
       event.preventDefault()
       const picked = results[active]
       if (picked) openModel(picked.slug)
+      // Un archivio vuoto non serve a niente: meglio il nome suggerito, se c'è
+      else if (answered) applySuggestion()
       else openAll()
     }
   }
@@ -67,8 +79,9 @@ export function useQuickSearch(onClose: () => void) {
     change,
     results,
     active,
-    // Nessun risultato: lo diciamo solo quando la risposta è arrivata, non mentre arriva
-    empty: search.length > 0 && !isFetching && results.length === 0,
+    empty,
+    suggestion,
+    applySuggestion,
     onKeyDown,
     openModel,
     openAll,

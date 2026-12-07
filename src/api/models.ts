@@ -22,12 +22,20 @@ export type ModelFilters = {
 }
 
 /**
+ * Una pagina dell'archivio. Se il nome cercato non esiste, suggestion propone
+ * il più vicino tra quelli visibili, per il "Forse cercavi…"; altrimenti è null.
+ */
+export type ModelsPage = Paginated<CarModel> & {
+  meta: { suggestion: string | null }
+}
+
+/**
  * Elenco paginato dei modelli visibili.
  */
 export async function fetchModels(
   filters: ModelFilters = {},
-): Promise<Paginated<CarModel>> {
-  const response = await api.get<Paginated<CarModel>>('/models', {
+): Promise<ModelsPage> {
+  const response = await api.get<ModelsPage>('/models', {
     params: filters,
   })
 
